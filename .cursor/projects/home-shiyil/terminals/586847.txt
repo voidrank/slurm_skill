@@ -1,0 +1,15 @@
+---
+pid: 2617849
+cwd: "/tmp"
+command: "ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'ssh cpu-00200 \"ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no shiyil@10.49.196.172 echo nrt-cpu-direct-ok 2>&1\"'"
+started_at: 2026-02-28T06:40:19.643Z
+running_for_seconds: 45    
+---
+Warning: Permanently added '10.49.196.172' (ECDSA) to the list of known hosts.
+nrt-cpu-direct-ok
+
+---
+exit_code: 0
+elapsed_ms: 45394
+ended_at: 2026-02-28T06:41:05.037Z
+---

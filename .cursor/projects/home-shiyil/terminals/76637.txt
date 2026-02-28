@@ -1,0 +1,7 @@
+---
+pid: 2537857
+cwd: "/home/shiyil"
+command: "ssh shiyil@oci-nrt-cs-001-login-01 'find /lustre -path \"*/registry/datasets/oci-nrt-cs.yaml\" 2>/dev/null | head -5'"
+started_at: 2026-02-28T04:04:59.978Z
+running_for_seconds: 52514 
+---

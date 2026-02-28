@@ -1,0 +1,15 @@
+---
+pid: 2007431
+cwd: "/home/shiyil"
+command: "ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com 'NRT=\"shiyil@oci-nrt-cs-001-login-01\"\nDST=\"/lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data\"\nSRC=\"/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft\"\n\nfor d in MMC-Instruction medvqa; do\n  nohup bash -c \"tar cf - -C \\\"$SRC\\\" --dereference \\\"$d\\\" | ssh $NRT \\\"tar xf - -C $DST\\\"\" > /tmp/tar_nrt_fix_${d}.log 2>&1 &\n  echo \"Started $d PID=$!\"\ndone\n' 2>&1"
+started_at: 2026-02-27T10:12:28.288Z
+running_for_seconds: 165   
+---
+Started MMC-Instruction PID=2450735
+Started medvqa PID=2450738
+
+---
+exit_code: 0
+elapsed_ms: 165211
+ended_at: 2026-02-27T10:15:13.499Z
+---

@@ -1,0 +1,30 @@
+---
+pid: 202521
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'echo \"=== scienceqa ===\"; du -sh /home/yunhaof/workspace/datasets/evaluation/scienceqa/ 2>/dev/null; echo \"=== wit ===\"; du -sh /home/yunhaof/workspace/datasets/WIT/wit_1_8m/ 2>/dev/null; echo \"=== sherlock ===\"; du -sh /home/yunhaof/workspace/datasets/sherlock/ 2>/dev/null; echo \"=== idefics2 ===\"; du -sh /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/ 2>/dev/null; echo \"=== onevision ===\"; du -sh /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/ 2>/dev/null; echo \"=== cambrian json ===\"; du -sh /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/cambrian/ 2>/dev/null; echo \"=== cambrian data ===\"; du -sh /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/Cambrian/data/ 2>/dev/null'"
+started_at: 2026-02-26T04:11:36.153Z
+running_for_seconds: 6902  
+---
+=== scienceqa ===
+942M	/home/yunhaof/workspace/datasets/evaluation/scienceqa/
+=== wit ===
+2.8T	/home/yunhaof/workspace/datasets/WIT/wit_1_8m/
+=== sherlock ===
+364M	/home/yunhaof/workspace/datasets/sherlock/
+=== idefics2 ===
+250G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/
+=== onevision ===
+5.1G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/
+=== cambrian json ===
+4.8G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/cambrian/
+=== cambrian data ===
+1.1T	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/Cambrian/data/
+_emit_encoded:7: write failed: no space left on device
+_emit_encoded:7: write failed: no space left on device
+_emit_encoded:7: write failed: no space left on device
+
+---
+exit_code: 0
+elapsed_ms: 6902987
+ended_at: 2026-02-26T06:06:39.140Z
+---

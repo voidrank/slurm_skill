@@ -1,0 +1,11 @@
+---
+pid: 2194437
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com '\necho \"=== 各数据集源大小 ===\"\nfor d in art_shangy Cambrian idefics2-sft LLaVA-OneVision-Data-processed MIMIC_VQA MMC-Instruction pixmo; do\n  echo -n \"$d: \"\n  du -shL /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/$d 2>/dev/null | awk \"{print \\$1}\"\ndone\n' 2>&1"
+started_at: 2026-02-27T16:32:03.584Z
+running_for_seconds: 10812 
+---
+=== 各数据集源大小 ===
+art_shangy: 116G
+Cambrian: 1.1T
+idefics2-sft: 

@@ -1,0 +1,14 @@
+---
+pid: 1905665
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'du -sh \\\n  /home/yunhaof/workspace/datasets/evaluation/scienceqa \\\n  /home/yunhaof/workspace/datasets/WIT/wit_1_8m \\\n  /home/yunhaof/workspace/datasets/sherlock \\\n  /home/yunhaof/workspace/datasets/coco \\\n  /home/zhijianl/workspace/datasets/vflan \\\n  /home/ligengz/workspace/PromptPG/data/tabmwp \\\n  /home/ligengz/nvr_elm_llm/dataset/vila-sft/pixmo \\\n  2>/dev/null' 2>&1"
+started_at: 2026-02-27T06:49:07.205Z
+running_for_seconds: 610   
+---
+942M	/home/yunhaof/workspace/datasets/evaluation/scienceqa
+
+---
+exit_code: unknown
+elapsed_ms: 612016
+ended_at: 2026-02-27T06:59:19.221Z
+---

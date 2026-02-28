@@ -1,0 +1,14 @@
+---
+pid: 232582
+cwd: "/home/shiyil"
+command: "ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com 'mkdir -p ~/chengyuew/workspace/LMFlow/src/models && nohup rsync -avzP chengyuew@oci-nrt-cs-001-login-01:/home/chengyuew/chengyuew/workspace/LMFlow/src/models/Nemotron-Diffusion-Final-merged ~/chengyuew/workspace/LMFlow/src/models/ > /tmp/rsync_nemotron.log 2>&1 & echo $!'"
+started_at: 2026-02-26T05:09:50.266Z
+running_for_seconds: 1155  
+---
+3054040
+
+---
+exit_code: 0
+elapsed_ms: 1157657
+ended_at: 2026-02-26T05:29:07.923Z
+---

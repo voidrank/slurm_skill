@@ -1,0 +1,24 @@
+---
+pid: 2179357
+cwd: "/home/shiyil"
+command: "ssh -o ConnectTimeout=10 -o StrictHostKeyChecking=no chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com 'echo \"=== svit symlink ===\"; ls -la /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/svit; echo \"=== 目标内容 ===\"; ls -la /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/svit/ | head -10; echo \"=== 真实路径 ===\"; readlink -f /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/svit; echo \"=== 真实路径内容 ===\"; ls $(readlink -f /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/svit) 2>/dev/null | head -10' 2>&1"
+started_at: 2026-02-27T16:03:23.824Z
+running_for_seconds: 50    
+---
+=== svit symlink ===
+lrwxrwxrwx 1 ligengz dip 65 Oct  8 18:37 /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/svit -> /lustre/fs11/portfolios/nvr/users/haotiant/dataset/vila_data/svit
+=== 目标内容 ===
+total 8
+drwxr-xr-x  2 XhaotiantX dip 4096 Sep  7  2024 .
+drwxr-xr-x 19 XhaotiantX dip 4096 Oct 17  2024 ..
+lrwxrwxrwx  1 XhaotiantX dip   43 Sep  7  2024 vg -> /home/yunhaof/workspace/datasets/VG/images/
+=== 真实路径 ===
+/lustre/fs11/portfolios/nvr/users/haotiant/dataset/vila_data/svit
+=== 真实路径内容 ===
+vg
+
+---
+exit_code: 0
+elapsed_ms: 53517
+ended_at: 2026-02-27T16:04:17.341Z
+---

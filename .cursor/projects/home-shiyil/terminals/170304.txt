@@ -1,0 +1,78 @@
+---
+pid: 2569120
+cwd: "/home/shiyil"
+command: "ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com 'VILA_DATASETS=dfw python3 -c \"\nimport os, sys, yaml\nfrom itertools import chain\n\nregistry_dir = None\nfor c in [\\\"/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry\\\", \\\"/lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry\\\"]:\n    if os.path.isdir(c):\n        registry_dir = c\n        break\n\nmixtures = yaml.safe_load(open(os.path.join(registry_dir, \\\"mixtures.yaml\\\")))\ndatasets = {}\nfor name in os.environ.get(\\\"VILA_DATASETS\\\",\\\"default\\\").split(\\\",\\\"):\n    yp = os.path.join(registry_dir, \\\"datasets\\\", f\\\"{name}.yaml\\\")\n    if os.path.exists(yp):\n        d = yaml.safe_load(open(yp))\n        if d: datasets.update(d)\n\nnames = [\\\"v13_mmmu_v12_nocot\\\"]\nwhile any(n in mixtures for n in names):\n    names = list(chain(*[mixtures.get(n, [n]) for n in names]))\nnames = sorted(set(names))\n\nfor n in names:\n    if n not in datasets:\n        print(f\\\"MISSING_REG|{n}\\\")\n        continue\n    cfg = datasets[n]\n    md = cfg.get(\\\"media_dir\\\",\\\"\\\")\n    if md:\n        if os.path.exists(md):\n            if os.path.islink(md):\n                target = os.readlink(md)\n                real_exists = os.path.exists(os.path.realpath(md))\n                print(f\\\"SYMLINK|{n}|{md}|-> {target}|valid={real_exists}\\\")\n            entries = os.listdir(md)\n            cnt = len(entries)\n            has_subdirs = False\n            subdir_empty = 0\n            subdir_total = 0\n            for e in entries:\n                ep = os.path.join(md, e)\n                if os.path.isdir(ep):\n                    has_subdirs = True\n                    subdir_total += 1\n                    subcnt = len(os.listdir(ep))\n                    if subcnt == 0:\n                        subdir_empty += 1\n            if has_subdirs:\n                print(f\\\"DIR|{n}|{md}|top={cnt}|subdirs={subdir_total}|empty_subdirs={subdir_empty}\\\")\n            else:\n                print(f\\\"DIR|{n}|{md}|files={cnt}\\\")\n        else:\n            print(f\\\"MISSING|{n}|{md}\\\")\n    else:\n        print(f\\\"NO_MEDIA|{n}\\\")\n\"'"
+started_at: 2026-02-28T05:07:26.651Z
+running_for_seconds: 872   
+---
+DIR|ai2d_train_12k|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/internvl_chat/playground/data/ai2d|top=3|subdirs=3|empty_subdirs=1
+DIR|art|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/art_shangy|top=9|subdirs=4|empty_subdirs=0
+DIR|cambrian_1375k|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/Cambrian/data|top=47|subdirs=41|empty_subdirs=19
+DIR|captioning_image-paragraph-captioning_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/captioning_image-paragraph-captioning_train/images|files=14575
+DIR|captioning_textcap_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/captioning_textcap_train/images|files=97765
+DIR|chartqa_train_18k|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/internvl_chat/playground/data/chartqa|top=7|subdirs=5|empty_subdirs=0
+DIR|chembl|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/chembl/images|files=129699
+DIR|cvbench|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/CV-Bench|top=7|subdirs=2|empty_subdirs=0
+DIR|doc_reason|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/DocReason25K|top=7|subdirs=2|empty_subdirs=0
+DIR|docvqa_train_10k|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/internvl_chat/playground/data/docvqa|top=1|subdirs=1|empty_subdirs=0
+DIR|dvqa_train_200k|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/internvl_chat/playground/data/dvqa|top=2|subdirs=2|empty_subdirs=0
+DIR|estvqa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/estvqa/train|files=17047
+DIR|generation_visual-dialog_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/generation_visual-dialog_train/images|files=50000
+DIR|geoqa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/internvl_chat/playground/data/geoqa+|top=1|subdirs=1|empty_subdirs=0
+DIR|grandstaff_qa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/grandstaff/images|files=41598
+DIR|idefics2_sft|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/idefics2-sft|top=6|subdirs=4|empty_subdirs=0
+DIR|kvqa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/kvqa/raw|top=4|subdirs=1|empty_subdirs=0
+DIR|llava_instruct|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/internvl_chat/playground/data/coco|top=9|subdirs=8|empty_subdirs=0
+DIR|llave_onevision_images_sft|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/LLaVA-OneVision-Data-processed/images|top=82|subdirs=82|empty_subdirs=5
+DIR|lrv_instruction|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/ShareGPT4V/data/vg|top=2|subdirs=2|empty_subdirs=0
+NO_MEDIA|math
+DIR|medvqa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/medvqa/data/|top=4|subdirs=4|empty_subdirs=0
+DIR|mimicvqa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/MIMIC_VQA/images_small|files=0
+DIR|mmbench_val|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/MMBench/images|files=4329
+DIR|mmc_instruction|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/MMC-Instruction|top=9|subdirs=4|empty_subdirs=0
+DIR|mminstruct|/lustre/fsw/portfolios/nvr/users/chengyuew/data/MMInstruct/image|top=23|subdirs=23|empty_subdirs=0
+DIR|mtwi|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/mtwi_train/image_train|files=10048
+DIR|nv_mm_sft|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/nv_mm_sft/images|files=59340
+DIR|olmo_askanything|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/pixmo|top=14|subdirs=8|empty_subdirs=0
+DIR|olmo_clock200k|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/pixmo|top=14|subdirs=8|empty_subdirs=0
+DIR|olmo_doc_charts|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/pixmo|top=14|subdirs=8|empty_subdirs=0
+DIR|olmo_doc_diagrams|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/pixmo|top=14|subdirs=8|empty_subdirs=0
+DIR|olmo_doc_doc|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/pixmo|top=14|subdirs=8|empty_subdirs=0
+DIR|olmo_doc_table|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/pixmo|top=14|subdirs=8|empty_subdirs=0
+DIR|orand-b|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/yuxian_data/images/ORAND-CAR-B|files=3000
+DIR|pathvqa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/pathvqa/pvqa/images|top=7|subdirs=3|empty_subdirs=0
+DIR|poie|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/poie/nfv5/nfv5_3125|top=6|subdirs=1|empty_subdirs=0
+DIR|real-cqa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/real-cqa/images|files=28266
+DIR|reasoning_clevr_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/reasoning_clevr_train/images|files=30000
+DIR|reasoning_nlvr_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/reasoning_nlvr_train/images|files=58744
+DIR|reasoning_visual-mrc_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/reasoning_visual-mrc_train/images|files=15000
+DIR|scienceqa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/scienceqa/images|top=2|subdirs=2|empty_subdirs=0
+DIR|sharegpt4v_gpt4_100k|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/ShareGPT4V/data|top=12|subdirs=12|empty_subdirs=0
+DIR|sharegpt4v_sft|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/ShareGPT4V/data|top=12|subdirs=12|empty_subdirs=0
+DIR|sherlock|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/sherlock/images|top=1|subdirs=1|empty_subdirs=0
+DIR|shikra|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/flickr30k-images|files=31784
+DIR|slake|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/slake/imgs|top=643|subdirs=642|empty_subdirs=0
+DIR|sroie|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/sroie/train|files=1612
+DIR|stem_qa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/STEM/processed/images/train|files=1150038
+DIR|svit|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/svit|top=1|subdirs=1|empty_subdirs=0
+DIR|synthdog_en|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/internvl_chat/playground/data/synthdog-en|top=2|subdirs=1|empty_subdirs=0
+DIR|tabmwp_cot|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/tabmwp_cot|top=14|subdirs=1|empty_subdirs=0
+DIR|textocr_qa|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/TextOCR/train_images|files=25121
+DIR|unichart|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/unichart-qa-data/images|files=170639
+DIR|unimm_chat|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/coco|top=9|subdirs=8|empty_subdirs=0
+DIR|ureaderkg|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/ureader_kg|top=3|subdirs=2|empty_subdirs=0
+DIR|vqa_docvqa_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/vqa_docvqa_train/images|files=39463
+DIR|vqa_gqa_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/vqa_gqa_train/images|files=30001
+DIR|vqa_ivqa_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/vqa_ivqa_train/images|files=47952
+DIR|vqa_ocr-vqa_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/vqa_ocr-vqa_train/images|files=11414
+DIR|vqa_st-vqa_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/vqa_st-vqa_train/images|files=26074
+DIR|vqa_viquae_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/vqa_viquae_train/images|files=1190
+DIR|vqa_vqa-v2_train|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/vflan/vqa_vqa-v2_train/images|files=30000
+DIR|wit_subset|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/wit_1_8m/images|top=10|subdirs=10|empty_subdirs=7
+DIR|wordart|/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/WordArt|top=9|subdirs=3|empty_subdirs=1
+
+---
+exit_code: 0
+elapsed_ms: 875526
+ended_at: 2026-02-28T05:22:02.177Z
+---

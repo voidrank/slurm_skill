@@ -1,0 +1,90 @@
+---
+pid: 2541186
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com '\necho \"=== idefics2 actual path ===\"\nfind /lustre/fsw/portfolios/nvr/users/chengyuew -path \"*idefics2*images*\" -maxdepth 8 2>/dev/null | head -3\necho \"\"\necho \"=== find yaml with idefics2 ===\"\ngrep -r \"idefics2_sft\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml 2>/dev/null | head -5\necho \"\"\necho \"=== full draco yaml for idefics2 and others ===\"\ngrep -A3 \"idefics2_sft:\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml\necho \"---\"\ngrep -A3 \"cambrian_1375k:\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml\necho \"---\"\ngrep -A3 \"nv_mm_sft:\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml\necho \"---\"\ngrep -A3 \"shikra:\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml\necho \"---\"\ngrep -A3 \"stem_qa:\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml\necho \"---\"\ngrep -A3 \"llave_onevision\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml\n'"
+started_at: 2026-02-28T04:11:09.663Z
+running_for_seconds: 20    
+---
+=== idefics2 actual path ===
+
+=== find yaml with idefics2 ===
+idefics2_sft:
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/processed/idefics2_sft_w_table.jsonl
+
+=== full draco yaml for idefics2 and others ===
+idefics2_sft:
+    _target_: llava.data.LLaVADataset
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/processed/idefics2_sft_w_table.jsonl
+    media_dir: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft
+---
+cambrian_1375k:
+    _target_: llava.data.LLaVADataset
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/cambrian/cambrian_1375k.json
+    media_dir: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/Cambrian/data
+---
+nv_mm_sft:
+    _target_: llava.data.LLaVADataset
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/nv_mm_sft/nv_mm_sft.jsonl
+    media_dir: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/nv_mm_sft/images
+---
+shikra:
+    _target_: llava.data.LLaVADataset
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/shikra/shikra.json
+    media_dir: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/flickr30k-images
+---
+stem_qa:
+    _target_: llava.data.LLaVADataset
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/STEM/processed/stem_sft_644k.json
+    media_dir: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/STEM/processed/images/train
+---
+llave_onevision_images_sft_cot2:
+    _target_: llava.data.LLaVACOTDataset
+    data_path: /home/ligengz/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/llava_onevision_sft_images_only_non_repeat_train.jsonl
+    media_dir: /home/ligengz/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/images
+    name: llave_onevision_images_sft
+    cot_relabel_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/cot_llava_1021fixed_processed.json
+
+sharegpt4v_sft_cot2:
+--
+llave_onevision_sft:
+    _target_: llava.data.LLaVADataset
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/llava_onevision_sft_non_repeat_train.jsonl
+    media_dir: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/images
+--
+llave_onevision_images_sft:
+    _target_: llava.data.LLaVADataset
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/llava_onevision_sft_images_only_non_repeat_train.jsonl
+    media_dir: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/images
+--
+llave_onevision_images_sft_cot3:
+    _target_: llava.data.LLaVACOTDataset
+    data_path: /home/ligengz/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/llava_onevision_sft_images_only_non_repeat_train.jsonl
+    media_dir: /home/ligengz/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/images
+    name: llave_onevision_images_sft
+    cot_relabel_path: /home/ligengz/workspace/VILA-dev/data_curation_dev/recaptioned_cot_llava_1028.json
+
+sharegpt4v_sft_cot3:
+--
+llave_onevision_images_sft_cot4:
+    _target_: llava.data.LLaVACOTDataset
+    data_path: /home/ligengz/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/llava_onevision_sft_images_only_non_repeat_train.jsonl
+    media_dir: /home/ligengz/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/images
+    name: llave_onevision_images_sft
+    cot_relabel_path: /home/ligengz/workspace/VILA-dev/data_curation_dev/recaptioned_cot_llava_1030.json
+
+sharegpt4v_sft_cot4:
+--
+llave_onevision_images_sft_cot5:
+    _target_: llava.data.LLaVACOTDataset
+    data_path: /home/ligengz/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/llava_onevision_sft_images_only_non_repeat_train.jsonl
+    media_dir: /home/ligengz/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/images
+    name: llave_onevision_images_sft
+    cot_relabel_path: /home/ligengz/workspace/VILA-dev/data_curation_dev/recaptioned_cot_llava_1031.json
+
+sharegpt4v_sft_cot5:
+
+---
+exit_code: 0
+elapsed_ms: 24103
+ended_at: 2026-02-28T04:11:33.766Z
+---

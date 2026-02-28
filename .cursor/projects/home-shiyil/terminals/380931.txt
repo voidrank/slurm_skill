@@ -1,0 +1,7 @@
+---
+pid: 3665720
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'find /lustre/fs11/portfolios/nvr -maxdepth 8 -type d -name \"finetune_qwen2.5*\" 2>/dev/null; find /lustre/fsw/portfolios/nvr -maxdepth 8 -type d -name \"finetune_qwen2.5*\" 2>/dev/null'"
+started_at: 2026-02-09T01:13:09.818Z
+running_for_seconds: 421   
+---

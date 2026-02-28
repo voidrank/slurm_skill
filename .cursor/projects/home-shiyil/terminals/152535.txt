@@ -1,0 +1,30 @@
+---
+pid: 1832491
+cwd: "/home/shiyil"
+command: "sleep 900 && ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com 'cat ~/rsync_nrt_to_cw.log; echo \"===\"; tail -3 ~/rsync_nrt_to_cw_detail.log; echo \"===\"; ps -p 3727889 -o pid= && echo RUNNING || echo DONE'"
+started_at: 2026-02-27T04:21:51.884Z
+running_for_seconds: 905   
+---
+Thu Feb 26 07:54:04 PM PST 2026 Starting NRT -> CW-DFW transfers...
+Thu Feb 26 07:54:04 PM PST 2026 === scienceqa ===
+Thu Feb 26 07:56:05 PM PST 2026 scienceqa exit=0
+Thu Feb 26 07:56:05 PM PST 2026 === wit ===
+Thu Feb 26 07:58:20 PM PST 2026 wit exit=0
+Thu Feb 26 07:58:20 PM PST 2026 === math ===
+Thu Feb 26 07:58:32 PM PST 2026 math exit=0
+Thu Feb 26 07:58:32 PM PST 2026 === sherlock ===
+Thu Feb 26 07:58:48 PM PST 2026 sherlock exit=0
+Thu Feb 26 07:58:48 PM PST 2026 === idefics2 ===
+===
+images/geomverse/8781_0.png
+              0   0%    0.00kB/s    0:00:00          128,195 100%  515.19kB/s    0:00:00 (xfr#235446, ir-chk=9158/244644)
+images/geomverse/8782_0.png
+===
+3727889
+RUNNING
+
+---
+exit_code: 0
+elapsed_ms: 907345
+ended_at: 2026-02-27T04:36:59.229Z
+---

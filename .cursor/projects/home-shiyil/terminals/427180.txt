@@ -1,0 +1,36 @@
+---
+pid: 2541679
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com '\necho \"=== idefics2 images ===\"\nls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/images/ | wc -l\necho \"idefics2 sample subdir counts:\"\nfor d in $(ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/images/ | head -5); do\n  cnt=$(ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/images/$d 2>/dev/null | wc -l)\n  echo \"  $d: $cnt\"\ndone\necho \"\"\necho \"=== cambrian data ===\"\nls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/Cambrian/data/ | wc -l\necho \"\"\necho \"=== nv_mm_sft ===\"\nls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/nv_mm_sft/images/ | wc -l\necho \"\"\necho \"=== flickr30k ===\"\nls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/flickr30k-images/ | wc -l\necho \"\"\necho \"=== STEM ===\"\nls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/STEM/processed/images/train/ | wc -l\necho \"\"\necho \"=== onevision images ===\"\nls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/images/ | wc -l\n'"
+started_at: 2026-02-28T04:12:02.856Z
+running_for_seconds: 30    
+---
+=== idefics2 images ===
+35
+idefics2 sample subdir counts:
+  chart2text: 26961
+  cocoqa: 46287
+  datikz: 47974
+  diagram_image_to_text: 300
+  figureqa: 100000
+
+=== cambrian data ===
+45
+
+=== nv_mm_sft ===
+59340
+
+=== flickr30k ===
+31784
+
+=== STEM ===
+1150038
+
+=== onevision images ===
+82
+
+---
+exit_code: 0
+elapsed_ms: 34243
+ended_at: 2026-02-28T04:12:37.099Z
+---

@@ -1,0 +1,17 @@
+---
+pid: 1909151
+cwd: "/home/shiyil"
+command: "ssh shiyil@oci-nrt-cs-001-login-01 'echo \"=== file count ===\"; find /lustre/fs1/portfolios/nvr/projects/nvr_lpr_agentic/users/shiyil/data/MultimodalCodingDataset -type f | wc -l; echo \"=== checksum ===\"; find /lustre/fs1/portfolios/nvr/projects/nvr_lpr_agentic/users/shiyil/data/MultimodalCodingDataset -type f -exec md5sum {} + | sed \"s|.*/||\" | sort | md5sum'"
+started_at: 2026-02-11T23:20:25.805Z
+running_for_seconds: 1585  
+---
+=== file count ===
+468738
+=== checksum ===
+40c59f6374a5545f061d0b0652f0a780  -
+
+---
+exit_code: 0
+elapsed_ms: 1587211
+ended_at: 2026-02-11T23:46:53.016Z
+---

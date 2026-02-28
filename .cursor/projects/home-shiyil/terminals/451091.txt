@@ -1,0 +1,35 @@
+---
+pid: 2187161
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com 'echo \"=== rsync进程 ===\"; ps aux | grep \"rsync\" | grep -v grep; echo \"\"; echo \"=== tar进程 ===\"; ps aux | grep \"tar cf\" | grep -v grep' 2>&1"
+started_at: 2026-02-27T16:18:28.980Z
+running_for_seconds: 50    
+---
+=== rsync进程 ===
+
+=== tar进程 ===
+chengyu+ 2401210  0.0  0.0   9628  3412 ?        S    01:21   0:00 bash -c tar cf - -C "/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft" --dereference "art_shangy" | ssh shiyil@oci-nrt-cs-001-login-01 "mkdir -p /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data && tar xf - -C /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data"
+chengyu+ 2401215  0.0  0.0   9628  3412 ?        S    01:21   0:00 bash -c tar cf - -C "/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft" --dereference "MIMIC_VQA" | ssh shiyil@oci-nrt-cs-001-login-01 "mkdir -p /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data && tar xf - -C /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data"
+chengyu+ 2401219  0.0  0.0   9628  3412 ?        S    01:21   0:00 bash -c tar cf - -C "/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft" --dereference "pixmo" | ssh shiyil@oci-nrt-cs-001-login-01 "mkdir -p /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data && tar xf - -C /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data"
+chengyu+ 2404939  4.3  0.0  50076 38644 ?        S    01:22  18:19 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference MIMIC_VQA
+chengyu+ 2404941  1.5  0.0  98544 90268 ?        S    01:22   6:38 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference art_shangy
+chengyu+ 2404949  2.3  0.0  92848 83144 ?        I    01:22   9:48 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference pixmo
+chengyu+ 2405669  3.0  0.0  44408 33112 ?        Ss   01:23  12:40 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference MIMIC_VQA
+chengyu+ 2405762  3.6  0.0 113196 103144 ?       Is   01:23  15:07 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference LLaVA-OneVision-Data-processed
+chengyu+ 2405852  2.9  0.0 109584 101360 ?       Ss   01:23  12:11 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference pixmo
+chengyu+ 2405975  2.9  0.0  97120 89112 ?        Rs   01:23  12:06 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference idefics2-sft
+chengyu+ 2406023  2.1  0.1 228276 204472 ?       Rs   01:23   9:06 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference MMC-Instruction
+chengyu+ 2406026  1.9  0.0 104912 96868 ?        Rs   01:23   8:12 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference art_shangy
+chengyu+ 2406027  2.6  0.0 139680 131264 ?       Is   01:23  11:02 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference Cambrian
+chengyu+ 2443671  5.7  0.0  16904  9740 ?        Ss   02:09  21:08 tar cf - -C /home/yunhaof/workspace/datasets/WIT wit_1_8m
+chengyu+ 2444790  1.5  0.0 183700 161892 ?       Is   02:10   5:52 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference MMC-Instruction
+chengyu+ 2450735  0.0  0.0   9628  3412 ?        S    02:15   0:00 bash -c tar cf - -C "/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft" --dereference "MMC-Instruction" | ssh shiyil@oci-nrt-cs-001-login-01 "tar xf - -C /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data"
+chengyu+ 2452965  1.6  0.0 183700 161892 ?       D    02:18   5:54 tar cf - -C /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft --dereference MMC-Instruction
+chengyu+ 2890534  0.8  0.0  10020   932 ?        Ss   08:06   0:06 tar cf - -C /home/yunhaof/workspace/datasets VG
+chengyu+ 2893297  4.3  0.0  16904  9916 ?        Ss   08:11   0:20 tar cf - -C /home/yunhaof/workspace/datasets/WIT wit_1_8m
+
+---
+exit_code: 0
+elapsed_ms: 52702
+ended_at: 2026-02-27T16:19:21.682Z
+---

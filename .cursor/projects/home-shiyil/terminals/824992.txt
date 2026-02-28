@@ -1,0 +1,58 @@
+---
+pid: 2192166
+cwd: "/home/shiyil"
+command: "ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com '\necho \"=== 活跃 tar 进程 ===\"\nps aux | grep \"tar [xc]f\" | grep -v grep | awk \"{printf \\\"PID=%s CPU=%s%% ELAPSED=%s\\n\\\", \\$2, \\$3, \\$10}\"\necho \"\"\necho \"=== idefics2-sft 当前大小 ===\"\ndu -sh /lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/idefics2-sft/ 2>/dev/null\necho \"=== MIMIC_VQA 当前大小 ===\"\ndu -sh /lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/MIMIC_VQA/ 2>/dev/null\n' 2>&1"
+started_at: 2026-02-27T16:27:34.525Z
+running_for_seconds: 175   
+---
+=== 活跃 tar 进程 ===
+PID=493599 CPU=0.0% ELAPSED=0:00
+PID=493600 CPU=0.0% ELAPSED=0:00
+PID=493601 CPU=0.0% ELAPSED=0:00
+PID=495978 CPU=4.4% ELAPSED=0:01
+PID=495979 CPU=4.4% ELAPSED=0:01
+PID=495980 CPU=1.9% ELAPSED=0:00
+PID=495981 CPU=4.2% ELAPSED=0:01
+PID=504078 CPU=7.1% ELAPSED=0:01
+PID=504079 CPU=1.0% ELAPSED=0:00
+PID=2933564 CPU=0.0% ELAPSED=0:00
+PID=2933566 CPU=0.0% ELAPSED=0:00
+PID=2933569 CPU=0.0% ELAPSED=0:00
+PID=2933573 CPU=0.0% ELAPSED=0:00
+PID=2933574 CPU=0.0% ELAPSED=0:00
+PID=2933577 CPU=0.0% ELAPSED=0:00
+PID=2933581 CPU=0.0% ELAPSED=0:00
+PID=2952767 CPU=3.5% ELAPSED=15:12
+PID=2952768 CPU=2.6% ELAPSED=11:15
+PID=2953146 CPU=3.4% ELAPSED=14:49
+PID=2953147 CPU=4.2% ELAPSED=17:52
+PID=2953324 CPU=3.7% ELAPSED=16:06
+PID=2953325 CPU=4.0% ELAPSED=17:11
+PID=2953651 CPU=3.2% ELAPSED=13:42
+PID=2953654 CPU=3.9% ELAPSED=16:43
+PID=2953693 CPU=2.8% ELAPSED=12:08
+PID=2953694 CPU=3.6% ELAPSED=15:38
+PID=2953730 CPU=0.8% ELAPSED=3:36
+PID=2953733 CPU=3.2% ELAPSED=13:39
+PID=2953760 CPU=3.1% ELAPSED=13:25
+PID=2953761 CPU=4.6% ELAPSED=19:34
+PID=3723360 CPU=0.0% ELAPSED=0:00
+PID=3724600 CPU=3.1% ELAPSED=11:53
+PID=3724602 CPU=2.1% ELAPSED=8:18
+PID=3830903 CPU=0.0% ELAPSED=0:00
+PID=3834027 CPU=0.7% ELAPSED=2:50
+PID=3834029 CPU=0.6% ELAPSED=2:32
+PID=3950495 CPU=0.0% ELAPSED=0:00
+PID=3951469 CPU=2.5% ELAPSED=0:24
+PID=3951472 CPU=2.2% ELAPSED=0:21
+
+=== idefics2-sft 当前大小 ===
+124G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/idefics2-sft/
+=== MIMIC_VQA 当前大小 ===
+147G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/MIMIC_VQA/
+
+---
+exit_code: 0
+elapsed_ms: 178146
+ended_at: 2026-02-27T16:30:32.671Z
+---

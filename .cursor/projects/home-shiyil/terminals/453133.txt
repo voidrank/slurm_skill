@@ -1,0 +1,22 @@
+---
+pid: 2542679
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com '\ngrep -A3 \"captioning_image-paragraph-captioning_train:\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml\necho \"---\"\ngrep -A3 \"vqa_gqa_train:\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml\n'"
+started_at: 2026-02-28T04:13:44.500Z
+running_for_seconds: 20    
+---
+captioning_image-paragraph-captioning_train:
+    _target_: llava.data.LLaVADataset
+    data_path: /home/ligengz/nvr_elm_llm/dataset/vflan/captioning_image-paragraph-captioning_train/data.json
+    media_dir: /home/ligengz/nvr_elm_llm/dataset/vflan/captioning_image-paragraph-captioning_train/images
+---
+vqa_gqa_train:
+    _target_: llava.data.LLaVADataset
+    data_path: /home/ligengz/nvr_elm_llm/dataset/vflan/vqa_gqa_train/data.json
+    media_dir: /home/ligengz/nvr_elm_llm/dataset/vflan/vqa_gqa_train/images
+
+---
+exit_code: 0
+elapsed_ms: 23651
+ended_at: 2026-02-28T04:14:08.151Z
+---

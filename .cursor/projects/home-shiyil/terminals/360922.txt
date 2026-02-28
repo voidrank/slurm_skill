@@ -1,0 +1,17 @@
+---
+pid: 2004979
+cwd: "/home/shiyil"
+command: "ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com 'echo \"=== nrt tar进程 ===\"; ps aux | grep \"tar cf.*nrt\\|ssh.*nrt.*tar\" | grep -v grep | wc -l; echo \"=== 检查log错误 ===\"; for d in art_shangy CV-Bench DocReason25K estvqa kvqa MIMIC_VQA MMBench mtwi_train pathvqa pixmo poie sroie SVIT unichart-qa-data ureader_kg WordArt yuxian_data TextOCR grandstaff chembl tabmwp standalone; do err=$(cat /tmp/tar_nrt_${d}.log 2>/dev/null); if [ -n \"$err\" ]; then echo \"ERROR $d: $err\"; fi; done; echo \"=== 无输出=无错误 ===\"' 2>&1"
+started_at: 2026-02-27T10:08:06.998Z
+running_for_seconds: 210   
+---
+=== nrt tar进程 ===
+20
+=== 检查log错误 ===
+=== 无输出=无错误 ===
+
+---
+exit_code: 0
+elapsed_ms: 212683
+ended_at: 2026-02-27T10:11:39.681Z
+---

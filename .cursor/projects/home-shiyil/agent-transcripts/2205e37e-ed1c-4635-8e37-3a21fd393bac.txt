@@ -1,0 +1,244 @@
+user:
+<manually_attached_skills>
+The user has manually attached the following skills to their message.
+These skills contain specific instructions or workflows that the user wants you to follow for this request.
+You should read and follow the instructions in these skills carefully.
+
+Skill Name: scp-transfer
+Path: /home/shiyil/.cursor/skills/scp-transfer/SKILL.md
+SKILL.md content:
+# Data Transfer via rsync
+
+## Preferred Tool
+Always use `rsync -avzP` instead of `scp` (`-a` preserve, `-z` compress, `-P` progress + resume).
+
+## Machines
+
+| Alias | Host | User |
+|---|---|---|
+| local | shiyi-internal-desktop | shiyil |
+| oci-nrt | oci-nrt-cs-001-login-01 | shiyil |
+| draco | draco-oci-login-01.draco-oci-iad.nvidia.com | chengyuew |
+| draco-02 | draco-oci-login-02.draco-oci-iad.nvidia.com | chengyuew |
+
+## Common Paths
+
+| Machine | Path | Description |
+|---|---|---|
+| local | ~/rsync_tmp | staging dir |
+| oci-nrt | /lustre/fsw/portfolios/nvr/users/shiyil/data | shiyil data root |
+| oci-nrt | /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data | shiyil playground datasets |
+| oci-nrt | /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm | shared project data |
+| draco | /lustre/fsw/portfolios/nvr/users/chengyuew | chengyuew workspace |
+| draco | /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset | shared datasets on draco |
+| draco | /lustre/fs11/portfolios/nvr/users/chengyuew | chengyuew workspace (fs11) |
+
+## Workflow
+
+### Direct cross-machine transfer (preferred for large files)
+SSH to the destination machine and pull from source. Avoids local staging overhead.
+
+1. **Ensure SSH key**: destination must have SSH key to access source. If not, copy from local:
+   ```bash
+   scp ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub <dest_user>@<dest_host>:~/.ssh/
+   ```
+   Then verify: `ssh <dest_user>@<dest_host> 'ssh -o StrictHostKeyChecking=no <src_user>@<src_host> echo ok'`
+2. **Transfer**: SSH to dest and run rsync in background with nohup:
+   ```bash
+   ssh <dest_user>@<dest_host> 'nohup rsync -avzP <src_user>@<src_host>:<src_path> <dest_path> > /tmp/rsync_<name>.log 2>&1 & echo $!'
+   ```
+3. **Monitor**: `ssh <dest_host> 'ps aux | grep <PID> | grep -v grep; tail -5 /tmp/rsync_<name>.log'`
+4. **Verify**: check log for exit, ssh to dest to confirm files.
+
+### Local staging transfer (fallback)
+Use when direct cross-machine SSH is not possible.
+
+1. **Prepare**: organize files in `~/rsync_tmp/` with proper subdirectory structure. Use `mv` (instant on same fs).
+2. **Verify**: `ls -laR` staging dir, confirm with user.
+3. **Transfer**: `rsync -avzP <src> <dst>`. Set timeout to 600000ms.
+4. **Monitor**:
+   - `ps aux | grep rsync` — alive?
+   - `ls -la /proc/<PID>/fd/` — current file (more reliable than log)
+   - `tail -20 <terminal_log>` — last output
+5. **Verify**: check exit_code. If 0, ssh to target to confirm.
+
+## SSH Key Status
+
+| From | To | Status |
+|---|---|---|
+| local | oci-nrt | OK |
+| local | draco | OK |
+| draco | oci-nrt | OK (key copied 2026-02-11) |
+| oci-nrt | draco | untested |
+
+## Examples
+
+```bash
+# Local -> oci-nrt
+rsync -avzP ~/rsync_tmp/<dir> shiyil@oci-nrt-cs-001-login-01:/lustre/fsw/portfolios/nvr/users/shiyil/data/
+
+# oci-nrt -> Local
+rsync -avzP shiyil@oci-nrt-cs-001-login-01:/remote/path/ ~/rsync_tmp/
+
+# Local -> draco
+rsync -avzP ~/rsync_tmp/<dir> chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com:/lustre/fsw/portfolios/nvr/users/chengyuew/
+
+# draco -> Local
+rsync -avzP chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com:/remote/path/ ~/rsync_tmp/
+
+# Direct: draco pull from oci-nrt (preferred for large transfers)
+ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'nohup rsync -avzP shiyil@oci-nrt-cs-001-login-01:<src_path> <dest_path> > /tmp/rsync_<name>.log 2>&1 & echo $!'
+```
+
+## Notes
+- For 10GB+ transfers, warn user it will take a while.
+- Prefer direct cross-machine transfer over local staging for large data.
+- If rsync fails mid-way, re-run same command — `-P` enables resume.
+- Clean up `~/rsync_tmp/` after confirmed transfer if user agrees.
+</manually_attached_skills>
+<user_query>
+从draco-oci 复制到 nrt, MMFineReason/SFT-586K-rephrased-0213-full /scp-transfer
+</user_query>
+
+assistant:
+[Thinking] The user wants to transfer `MMFineReason/SFT-586K-rephrased-0213-full` from draco to oci-nrt.
+
+Let me figure out the paths:
+- Source (draco): Need to find where this dataset is. Likely under `/lustre/fsw/portfolios/nvr/users/chengyuew/` or `/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/`
+- Destination (oci-nrt): Likely `/lustre/fsw/portfolios/nvr/users/shiyil/data/` or `/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/`
+
+
+- The SSH key from draco to oci-nrt is set up and working, so I can either SSH to oci-nrt and pull from draco, or SSH to draco and push to oci-nrt. The pull approach is preferred, but I should verify the reverse connection works first.
+- Since the draco → oci-nrt path is confirmed, I'll go with SSHing to draco and pushing via rsync to keep things simple.
+- Now I need to locate the exact source path on draco for the dataset `MMFineReason/SFT-586K-rephrased-0213-full`, which is likely under `/lustre/fsw` or a similar storage location.
+Let me first check the source path on draco and confirm it exists.
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'ls -la /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/SFT-586K-rephrased-0213-full/ 2>/dev/null; ls -la /lustre/fsw/portfolios/nvr/users/chengyuew/MMFineReason/SFT-586K-rephrased-0213-full/ 2>/dev/null; find /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset -maxdepth 2 -name "SFT-586K-rephrased-0213-full" 2>/dev/null; find /lustre/fsw/portfolios/nvr/users/chengyuew -maxdepth 3 -name "SFT-586K-rephrased-0213-full" 2>/dev/null'
+  description: Find SFT-586K-rephrased-0213-full on draco
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+[Thinking] No results. Let me try broader search paths.
+Not found in the expected locations. Let me search more broadly.
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'find /lustre/fsw/portfolios/nvr -maxdepth 5 -name "SFT-586K-rephrased-0213-full" 2>/dev/null; find /lustre/fs11/portfolios/nvr -maxdepth 5 -name "SFT-586K-rephrased-0213-full" 2>/dev/null'
+  description: Broader search for dataset on draco
+  timeout: 60000
+
+[Tool result] Shell
+
+user:
+<user_query>
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/MMFineReason-SFT-586K-Rephrased-full
+</user_query>
+
+assistant:
+Got it. Let me confirm the source path and size, then start the direct transfer from draco to oci-nrt.
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'ls -la /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/MMFineReason-SFT-586K-Rephrased-full/ && du -sh /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/MMFineReason-SFT-586K-Rephrased-full/'
+  description: Check source dir size on draco
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+Source confirmed: **33GB**, 71 arrow files. This is a large transfer. Since draco -> oci-nrt SSH is OK, I'll SSH to draco and push to oci-nrt via rsync in background with nohup.
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'nohup rsync -avzP /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/MMFineReason-SFT-586K-Rephrased-full shiyil@oci-nrt-cs-001-login-01:/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/ > /tmp/rsync_mmfinereason_sft586k.log 2>&1 & echo $!'
+  description: Start rsync from draco to oci-nrt in background
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+Transfer started. PID **1672508** on draco. Let me check it's running and see initial progress.
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'ps aux | grep 1672508 | grep -v grep; echo "---LOG---"; tail -20 /tmp/rsync_mmfinereason_sft586k.log'
+  description: Monitor rsync progress on draco
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+[Thinking] The destination directory `/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason` doesn't exist on oci-nrt. Let me create it first, then retry.
+Destination directory doesn't exist on oci-nrt. Let me create it first, then retry.
+[Tool call] Shell
+  command: ssh shiyil@oci-nrt-cs-001-login-01 'mkdir -p /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason'
+  description: Create destination dir on oci-nrt
+  timeout: 30000
+
+[Tool result] Shell
+
+user:
+<user_query>
+放到shiyil/data下就好了，之前有MMFineReason
+</user_query>
+
+assistant:
+好的，放到 `/lustre/fsw/portfolios/nvr/users/shiyil/data/MMFineReason/` 下。重新启动 rsync。
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'nohup rsync -avzP /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/MMFineReason-SFT-586K-Rephrased-full shiyil@oci-nrt-cs-001-login-01:/lustre/fsw/portfolios/nvr/users/shiyil/data/MMFineReason/ > /tmp/rsync_mmfinereason_sft586k.log 2>&1 & echo $!'
+  description: Restart rsync to correct destination
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+PID **1681650**。检查一下进度。
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'ps aux | grep 1681650 | grep -v grep; echo "---LOG---"; tail -20 /tmp/rsync_mmfinereason_sft586k.log'
+  description: Monitor rsync progress
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+传输正在进行中，速度约 12-13 MB/s。33GB 大概需要 40-45 分钟。
+
+传输详情：
+- **PID**: 1681650 (draco)
+- **Source**: `draco:/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/MMFineReason-SFT-586K-Rephrased-full`
+- **Dest**: `oci-nrt:/lustre/fsw/portfolios/nvr/users/shiyil/data/MMFineReason/MMFineReason-SFT-586K-Rephrased-full`
+- **Log**: `draco:/tmp/rsync_mmfinereason_sft586k.log`
+
+监控命令：
+
+```bash
+ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'ps aux | grep 1681650 | grep -v grep; tail -5 /tmp/rsync_mmfinereason_sft586k.log'
+```
+
+顺便把之前误创的目录清理掉。
+[Tool call] Shell
+  command: ssh shiyil@oci-nrt-cs-001-login-01 'rmdir /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason 2>/dev/null; echo "done"'
+  description: Clean up mistakenly created dir
+  timeout: 15000
+
+[Tool result] Shell
+
+assistant:
+已清理。传输在后台进行中，完成后你可以用上面的监控命令检查状态。
+
+user:
+<user_query>
+传完了吗
+</user_query>
+
+assistant:
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'ps aux | grep 1681650 | grep -v grep; echo "---LOG---"; tail -10 /tmp/rsync_mmfinereason_sft586k.log'
+  description: Check rsync progress
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+传完了。73个文件全部传输完成（71个 arrow 文件 + `dataset_info.json` + `state.json`），共 33GB，平均速度约 14.7 MB/s。
+
+目标路径：`oci-nrt:/lustre/fsw/portfolios/nvr/users/shiyil/data/MMFineReason/MMFineReason-SFT-586K-Rephrased-full`
+
+user:
+<user_query>
+看看 chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com:/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/datasets 有没有j63完全的数据
+</user_query>

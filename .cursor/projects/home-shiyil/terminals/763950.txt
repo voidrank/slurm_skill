@@ -1,0 +1,17 @@
+---
+pid: 2177898
+cwd: "/home/shiyil"
+command: "ssh -o ConnectTimeout=10 -o StrictHostKeyChecking=no chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com 'ps aux | grep \"ssh.*nrt.*tar\\|tar cf.*nrt\" | grep -v grep | grep -oP \"dereference \\S+\" | sed \"s/dereference //\" | sort -u' 2>&1"
+started_at: 2026-02-27T16:00:34.205Z
+running_for_seconds: 35    
+---
+"art_shangy"
+"MIMIC_VQA"
+"MMC-Instruction"
+"pixmo"
+
+---
+exit_code: 0
+elapsed_ms: 38532
+ended_at: 2026-02-27T16:01:12.737Z
+---

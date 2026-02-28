@@ -1,0 +1,103 @@
+user:
+<manually_attached_skills>
+The user has manually attached the following skills to their message.
+These skills contain specific instructions or workflows that the user wants you to follow for this request.
+You should read and follow the instructions in these skills carefully.
+
+Skill Name: scp-transfer
+Path: /home/shiyil/.cursor/skills/scp-transfer/SKILL.md
+SKILL.md content:
+# Data Transfer via rsync
+
+## Preferred Tool
+Always use `rsync -avzP` instead of `scp` (`-a` preserve, `-z` compress, `-P` progress + resume).
+
+## Machines
+
+| Alias | Host | User |
+|---|---|---|
+| local | shiyi-internal-desktop | shiyil |
+| oci-nrt | oci-nrt-cs-001-login-01 | shiyil |
+| draco | draco-oci-login-01.draco-oci-iad.nvidia.com | chengyuew |
+| draco-02 | draco-oci-login-02.draco-oci-iad.nvidia.com | chengyuew |
+
+## Common Paths
+
+| Machine | Path | Description |
+|---|---|---|
+| local | ~/rsync_tmp | staging dir |
+| oci-nrt | /lustre/fsw/portfolios/nvr/users/shiyil/data | shiyil data root |
+| oci-nrt | /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data | shiyil playground datasets |
+| oci-nrt | /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm | shared project data |
+| draco | /lustre/fsw/portfolios/nvr/users/chengyuew | chengyuew workspace |
+| draco | /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset | shared datasets on draco |
+| draco | /lustre/fs11/portfolios/nvr/users/chengyuew | chengyuew workspace (fs11) |
+
+## Workflow
+
+1. **Prepare**: organize files in `~/rsync_tmp/` with proper subdirectory structure. Use `mv` (instant on same fs).
+2. **Verify**: `ls -laR` staging dir, confirm with user.
+3. **Transfer**: `rsync -avzP <src> <dst>`. Set timeout to 600000ms.
+4. **Monitor**:
+   - `ps aux | grep rsync` — alive?
+   - `ls -la /proc/<PID>/fd/` — current file (more reliable than log)
+   - `tail -20 <terminal_log>` — last output
+5. **Verify**: check exit_code. If 0, ssh to target to confirm.
+
+## Examples
+
+```bash
+# Local -> oci-nrt
+rsync -avzP ~/rsync_tmp/<dir> shiyil@oci-nrt-cs-001-login-01:/lustre/fsw/portfolios/nvr/users/shiyil/data/
+
+# oci-nrt -> Local
+rsync -avzP shiyil@oci-nrt-cs-001-login-01:/remote/path/ ~/rsync_tmp/
+
+# Local -> draco
+rsync -avzP ~/rsync_tmp/<dir> chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com:/lustre/fsw/portfolios/nvr/users/chengyuew/
+
+# draco -> Local
+rsync -avzP chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com:/remote/path/ ~/rsync_tmp/
+```
+
+## Notes
+- For 10GB+ transfers, warn user it will take a while.
+- If rsync fails mid-way, re-run same command — `-P` enables resume.
+- Clean up `~/rsync_tmp/` after confirmed transfer if user agrees.
+</manually_attached_skills>
+<user_query>
+看看draco那边mmfinereason在哪 /scp-transfer
+</user_query>
+
+assistant:
+[Thinking] The user wants to find where "mmfinereason" is located on the draco machine. Let me SSH into draco to search for it.
+
+Based on the skill, draco's login node is `draco-oci-login-01.draco-oci-iad.nvidia.com` with user `chengyuew`.
+
+Let me search for it in the common paths.
+Let me SSH to draco and search for "mmfinereason".
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com "find /lustre/fsw/portfolios/nvr/users/chengyuew -maxdepth 3 -iname '*mmfinereason*' 2>/dev/null; find /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm -maxdepth 3 -iname '*mmfinereason*' 2>/dev/null; find /lustre/fs11/portfolios/nvr/users/chengyuew -maxdepth 3 -iname '*mmfinereason*' 2>/dev/null"
+  description: Search for mmfinereason on draco
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+找到了。draco 上 `MMFineReason` 在共享项目目录下：
+
+```
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason
+```
+
+里面有两个子目录：
+- `MMFineReason-SFT-586K-Rephrased`
+- `MMFineReason-SFT-586K-Qwen3-VL-235B-Thinking`
+
+让我看看具体大小和内容。
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com "du -sh /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/*; echo '---'; ls -la /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/; echo '---'; for d in /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MMFineReason/*/; do echo \"\$d\"; ls -la \"\$d\" | head -15; echo; done"
+  description: Check size and contents of MMFineReason
+  timeout: 30000
+
+[Tool result] Shell

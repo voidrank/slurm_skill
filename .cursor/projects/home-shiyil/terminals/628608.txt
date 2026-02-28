@@ -1,0 +1,21 @@
+---
+pid: 2271929
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com '\necho \"=== tar sender IO ===\"\nfor pid in $(ps aux | grep \"tar cf.*dereference\" | grep -v grep | grep -v bash | awk \"{print \\$2}\"); do\n  cmd=$(ps -o args= -p $pid 2>/dev/null | sed \"s/.*dereference //\" | head -1)\n  rb=$(cat /proc/$pid/io 2>/dev/null | grep \"^read_bytes\" | awk \"{print \\$2}\")\n  wb=$(cat /proc/$pid/io 2>/dev/null | grep \"^write_bytes\" | awk \"{print \\$2}\")\n  echo \"$cmd  read=${rb}  write=${wb}\"\ndone | sort\n' 2>&1"
+started_at: 2026-02-27T19:07:35.688Z
+running_for_seconds: 45    
+---
+=== tar sender IO ===
+Cambrian  read=217520340992  write=0
+idefics2-sft  read=243757490176  write=0
+LLaVA-OneVision-Data-processed  read=215098482688  write=0
+MIMIC_VQA  read=209988497408  write=0
+MIMIC_VQA  read=327479652352  write=0
+pixmo  read=226299289600  write=0
+pixmo  read=231521222656  write=0
+
+---
+exit_code: 0
+elapsed_ms: 45308
+ended_at: 2026-02-27T19:08:20.996Z
+---

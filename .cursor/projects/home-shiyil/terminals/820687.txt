@@ -1,0 +1,31 @@
+---
+pid: 1908771
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'DFW=\"chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com\"\nDST=\"/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/\"\n\n# Standalone files in vila-sft\nnohup rsync -avzP \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/docreason25k_processed2.jsonl \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/documents_tables.json \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/ask_model_anything.json \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/ORAND-CAR-B_train.jsonl \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/WordArt_train_label_out_processed.jsonl \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/real-cqa-data_fixed.jsonl \\\n  \"$DFW:$DST/\" > /tmp/rsync_standalone_files.log 2>&1 &\necho \"Started standalone files PID=$!\"\n\n# Home dir datasets\n# scienceqa\nnohup rsync -avzP /home/yunhaof/workspace/datasets/evaluation/scienceqa/ \"$DFW:$DST/scienceqa/\" > /tmp/rsync_scienceqa.log 2>&1 &\necho \"Started scienceqa PID=$!\"\n\n# wit_1_8m\nnohup rsync -avzP /home/yunhaof/workspace/datasets/WIT/wit_1_8m/ \"$DFW:$DST/wit_1_8m/\" > /tmp/rsync_wit.log 2>&1 &\necho \"Started wit PID=$!\"\n\n# coco (media for unimm_chat)\nnohup rsync -avzP /home/yunhaof/workspace/datasets/coco/ \"$DFW:$DST/coco/\" > /tmp/rsync_coco.log 2>&1 &\necho \"Started coco PID=$!\"\n\n# vflan (all subdirectories needed for vflan_no_video)\nfor d in captioning_image-paragraph-captioning_train captioning_textcap_train generation_visual-dialog_train reasoning_clevr_train reasoning_nlvr_train reasoning_visual-mrc_train vqa_docvqa_train vqa_gqa_train vqa_ivqa_train vqa_ocr-vqa_train vqa_st-vqa_train vqa_viquae_train vqa_vqa-v2_train; do\n  nohup rsync -avzP /home/zhijianl/workspace/datasets/vflan/$d/ \"$DFW:$DST/vflan/$d/\" > /tmp/rsync_vflan_${d}.log 2>&1 &\n  echo \"Started vflan/$d PID=$!\"\ndone\n\n# tabmwp (for tabmwp_cot)\nnohup rsync -avzP /home/ligengz/workspace/PromptPG/data/tabmwp/ \"$DFW:$DST/tabmwp_cot/\" > /tmp/rsync_tabmwp.log 2>&1 &\necho \"Started tabmwp PID=$!\"\n' 2>&1"
+started_at: 2026-02-27T06:55:11.928Z
+running_for_seconds: 130   
+---
+Started standalone files PID=1923602
+Started scienceqa PID=1923649
+Started wit PID=1923650
+Started coco PID=1923651
+Started vflan/captioning_image-paragraph-captioning_train PID=1923652
+Started vflan/captioning_textcap_train PID=1923653
+Started vflan/generation_visual-dialog_train PID=1923654
+Started vflan/reasoning_clevr_train PID=1923655
+Started vflan/reasoning_nlvr_train PID=1923708
+Started vflan/reasoning_visual-mrc_train PID=1923709
+Started vflan/vqa_docvqa_train PID=1923710
+Started vflan/vqa_gqa_train PID=1923711
+Started vflan/vqa_ivqa_train PID=1923712
+Started vflan/vqa_ocr-vqa_train PID=1923715
+Started vflan/vqa_st-vqa_train PID=1923716
+Started vflan/vqa_viquae_train PID=1923717
+Started vflan/vqa_vqa-v2_train PID=1923718
+Started tabmwp PID=1923719
+
+---
+exit_code: 0
+elapsed_ms: 131525
+ended_at: 2026-02-27T06:57:23.453Z
+---

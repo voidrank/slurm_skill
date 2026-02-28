@@ -1,0 +1,14 @@
+---
+pid: 148131
+cwd: "/home/shiyil"
+command: "ssh shiyil@oci-nrt-cs-001-login-01 'du -sh /lustre/fsw/portfolios/nvr/users/shiyil/data/MultimodalCodingDataset 2>/dev/null'"
+started_at: 2026-02-21T07:46:17.433Z
+running_for_seconds: 266   
+---
+43G	/lustre/fsw/portfolios/nvr/users/shiyil/data/MultimodalCodingDataset
+
+---
+exit_code: 0
+elapsed_ms: 268787
+ended_at: 2026-02-21T07:50:46.220Z
+---

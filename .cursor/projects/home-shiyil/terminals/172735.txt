@@ -1,0 +1,7 @@
+---
+pid: 1741169
+cwd: "/home/shiyil"
+command: "find /tmp -maxdepth 3 -name \"*MMInstruct*\" -o -name \"*mminstruct*\" -o -name \"*qa_en*\" 2>/dev/null | head -20"
+started_at: 2026-02-06T20:14:03.487Z
+running_for_seconds: 86    
+---

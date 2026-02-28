@@ -1,0 +1,33 @@
+---
+pid: 2180742
+cwd: "/home/shiyil"
+command: "ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com 'echo \"--- T1 ---\"; for d in art_shangy Cambrian idefics2-sft LLaVA-OneVision-Data-processed MIMIC_VQA MMC-Instruction pixmo STEM wit_1_8m; do echo -n \"$d: \"; du -s /lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/$d 2>/dev/null | awk \"{print \\$1}\"; done; sleep 15; echo \"--- T2 (15s later) ---\"; for d in art_shangy Cambrian idefics2-sft LLaVA-OneVision-Data-processed MIMIC_VQA MMC-Instruction pixmo STEM wit_1_8m; do echo -n \"$d: \"; du -s /lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/$d 2>/dev/null | awk \"{print \\$1}\"; done' 2>&1"
+started_at: 2026-02-27T16:06:06.498Z
+running_for_seconds: 4622  
+---
+--- T1 ---
+art_shangy: 110974412
+Cambrian: 240048488
+idefics2-sft: 121239388
+LLaVA-OneVision-Data-processed: 141582531
+MIMIC_VQA: 152379929
+MMC-Instruction: 30327408
+pixmo: 163106336
+STEM: 108011128
+wit_1_8m: 120862976
+--- T2 (15s later) ---
+art_shangy: 120130094
+Cambrian: 260037252
+idefics2-sft: 143002768
+LLaVA-OneVision-Data-processed: 144798692
+MIMIC_VQA: 162669844
+MMC-Instruction: 32849480
+pixmo: 177013464
+STEM: 108011128
+wit_1_8m: 133855344
+
+---
+exit_code: 0
+elapsed_ms: 4624275
+ended_at: 2026-02-27T17:23:10.773Z
+---

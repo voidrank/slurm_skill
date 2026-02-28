@@ -1,0 +1,14 @@
+---
+pid: 1913063
+cwd: "/home/shiyil"
+command: "ssh -o ConnectTimeout=10 chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'echo OK' 2>&1"
+started_at: 2026-02-27T07:02:53.555Z
+running_for_seconds: 135   
+---
+OK
+
+---
+exit_code: 0
+elapsed_ms: 137787
+ended_at: 2026-02-27T07:05:11.342Z
+---

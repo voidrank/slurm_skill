@@ -1,0 +1,13 @@
+---
+pid: 2616729
+cwd: "/tmp"
+command: "ssh shiyil@oci-nrt-cs-001-login-01 'ssh cpu-0002 \"hostname -I\"'"
+started_at: 2026-02-28T06:38:16.055Z
+running_for_seconds: 15    
+---
+
+---
+exit_code: unknown
+elapsed_ms: 18016
+ended_at: 2026-02-28T06:38:34.071Z
+---

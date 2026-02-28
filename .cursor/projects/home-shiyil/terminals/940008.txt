@@ -1,0 +1,13 @@
+---
+pid: 2013378
+cwd: "/home/shiyil"
+command: "find /home/shiyil -maxdepth 4 -type d -name \"tabmwp\" 2>/dev/null | head -5"
+started_at: 2026-02-07T03:25:13.462Z
+running_for_seconds: 33    
+---
+
+---
+exit_code: 1
+elapsed_ms: 33952
+ended_at: 2026-02-07T03:25:47.414Z
+---

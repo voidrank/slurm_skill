@@ -1,0 +1,449 @@
+user:
+<manually_attached_skills>
+The user has manually attached the following skills to their message.
+These skills contain specific instructions or workflows that the user wants you to follow for this request.
+You should read and follow the instructions in these skills carefully.
+
+Skill Name: scp-transfer
+Path: /home/shiyil/.cursor/skills/scp-transfer/SKILL.md
+SKILL.md content:
+# Data Transfer via rsync
+
+## Preferred Tool
+Always use `rsync -avzP` instead of `scp` (`-a` preserve, `-z` compress, `-P` progress + resume).
+
+## Machines
+
+| Alias | Host | User |
+|---|---|---|
+| local | shiyi-internal-desktop | shiyil |
+| oci-nrt | oci-nrt-cs-001-login-01 | shiyil |
+| draco | draco-oci-login-01.draco-oci-iad.nvidia.com | chengyuew |
+| draco-02 | draco-oci-login-02.draco-oci-iad.nvidia.com | chengyuew |
+
+## Common Paths
+
+| Machine | Path | Description |
+|---|---|---|
+| local | ~/rsync_tmp | staging dir |
+| oci-nrt | /lustre/fsw/portfolios/nvr/users/shiyil/data | shiyil data root |
+| oci-nrt | /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data | shiyil playground datasets |
+| oci-nrt | /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm | shared project data |
+| draco | /lustre/fsw/portfolios/nvr/users/chengyuew | chengyuew workspace |
+| draco | /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset | shared datasets on draco |
+| draco | /lustre/fs11/portfolios/nvr/users/chengyuew | chengyuew workspace (fs11) |
+
+## Workflow
+
+1. **Prepare**: organize files in `~/rsync_tmp/` with proper subdirectory structure. Use `mv` (instant on same fs).
+2. **Verify**: `ls -laR` staging dir, confirm with user.
+3. **Transfer**: `rsync -avzP <src> <dst>`. Set timeout to 600000ms.
+4. **Monitor**:
+   - `ps aux | grep rsync` — alive?
+   - `ls -la /proc/<PID>/fd/` — current file (more reliable than log)
+   - `tail -20 <terminal_log>` — last output
+5. **Verify**: check exit_code. If 0, ssh to target to confirm.
+
+## Examples
+
+```bash
+# Local -> oci-nrt
+rsync -avzP ~/rsync_tmp/<dir> shiyil@oci-nrt-cs-001-login-01:/lustre/fsw/portfolios/nvr/users/shiyil/data/
+
+# oci-nrt -> Local
+rsync -avzP shiyil@oci-nrt-cs-001-login-01:/remote/path/ ~/rsync_tmp/
+
+# Local -> draco
+rsync -avzP ~/rsync_tmp/<dir> chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com:/lustre/fsw/portfolios/nvr/users/chengyuew/
+
+# draco -> Local
+rsync -avzP chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com:/remote/path/ ~/rsync_tmp/
+```
+
+## Notes
+- For 10GB+ transfers, warn user it will take a while.
+- If rsync fails mid-way, re-run same command — `-P` enables resume.
+- Clean up `~/rsync_tmp/` after confirmed transfer if user agrees.
+</manually_attached_skills>
+<user_query>
+这次找一个不一样的，我需要找到draco上的output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal 传到 chengyuw@nrtXXX下面的 $LHOME/workspace/LMFlow-shiyi的对应的地方去，你给我一个plan /scp-transfer
+</user_query>
+
+assistant:
+[Thinking] The user wants to transfer a directory from draco to a new destination. Let me break down what they're asking:
+
+1. Source: draco machine, path `output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal`
+2. Destination: `chengyuw@nrtXXX` - this seems like a different machine, not in my known list. They said `chengyuw@nrtXXX` with `$LHOME/workspace/LMFlow-shiyi` path.
+
+Wait, let me re-read. They said "chengyuw@nrtXXX下面的 $LHOME/workspace/LMFlow-shiyi的对应的地方去". So the destination is some nrt machine with user chengyuw, and the path is `$LHOME/workspace/LMFlow-shiyi/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic
+
+-block-causal`.
+
+I need to clarify the exact hostname for "nrtXXX" and what $LHOME resolves to on that machine, since I don't have enough information to construct the full transfer command.
+Let me first check your SSH config to figure out the exact hostname for "nrtXXX" and any relevant paths.
+[Tool call] Read
+  path: /home/shiyil/.ssh/config
+[Tool call] Glob
+  glob_pattern: **/LMFlow-shiyi/**
+  target_directory: /home/shiyil
+
+[Tool result] Read
+
+[Tool result] Glob
+
+assistant:
+SSH config doesn't have nrt entries. Let me check other potential config locations and look for known hosts or bash history for more clues.
+[Tool call] Shell
+  command: rg -r '' 'nrt' /home/shiyil/.ssh/known_hosts 2>/dev/null | head -20
+  description: Search known_hosts for nrt entries
+[Tool call] Shell
+  command: rg 'nrt|LHOME|LMFlow' /home/shiyil/.bash_history /home/shiyil/.zsh_history 2>/dev/null | tail -40
+  description: Search history for nrt/LHOME references
+[Tool call] Shell
+  command: rg 'nrt|LHOME|LMFlow' /home/shiyil/.bashrc /home/shiyil/.zshrc /home/shiyil/.profile /home/shiyil/.zprofile 2>/dev/null
+  description: Search shell configs for nrt/LHOME
+
+[Tool result] Shell
+
+[Tool result] Shell
+
+[Tool result] Shell
+
+assistant:
+[Tool call] Shell
+  command: which rg; type rg
+  description: Check if rg is available
+
+[Tool result] Shell
+
+assistant:
+[Tool call] Grep
+  pattern: nrt|LHOME|LMFlow
+  path: /home/shiyil/.bashrc
+[Tool call] Grep
+  pattern: nrt|LHOME|LMFlow
+  path: /home/shiyil/.zshrc
+[Tool call] Shell
+  command: ls /home/shiyil/.zsh_history /home/shiyil/.bash_history 2>/dev/null
+  description: Check history file existence
+
+[Tool result] Grep
+
+[Tool result] Grep
+
+[Tool result] Shell
+
+assistant:
+[Tool call] Grep
+  pattern: nrt|LHOME|LMFlow|chengyuw
+  path: /home/shiyil/.zsh_history
+  head_limit: 30
+[Tool call] Grep
+  pattern: nrt|LHOME|LMFlow|chengyuw
+  path: /home/shiyil/.bash_history
+  head_limit: 30
+
+[Tool result] Grep
+
+[Tool result] Grep
+
+assistant:
+[Thinking] From the history, I can see:
+1. The user has used `ssh shiyil@oci-nrt-cs-001-login-01` and `ssh shiyil@oci-nrt-cs-001-login-02`
+2. There's a path `/home/shiyil/chengyuew/shiyi/LMFlow` which seems to be a sshfs mount of chengyuew's workspace on draco
+3. The user mentioned "chengyuw@nrtXXX" - this is probably `chengyuew@oci-nrt-cs-001-login-01` (or 02)
+
+
+4. I need to identify the exact source path on draco (`output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal`) and determine what `$LHOME` resolves to on the nrt machines, while also clarifying whether the username is "chengyuw" or "chengyuew".
+I can see from your history that you have a sshfs mount at `/home/shiyil/chengyuew/shiyi/LMFlow`. Let me check the structure to understand the source and figure out the details.
+[Tool call] LS
+  target_directory: /home/shiyil/chengyuew/shiyi/LMFlow/output_models
+[Tool call] Grep
+  pattern: chengyuew.*nrt|chengyuw.*nrt|LHOME
+  path: /home/shiyil/.zsh_history
+  head_limit: 20
+
+[Tool result] LS
+
+[Tool result] Grep
+
+assistant:
+[Thinking] Now I can see:
+1. The user has been using `chengyuew@oci-nrt-cs-001-login-01` for nrt
+2. There's a LMFlow workspace on draco at `/lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/LMFlow`
+
+Now I need to find:
+1. The source path on draco for `output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal`
+
+
+2. What `$LHOME` is on oci-nrt for chengyuew
+3. The destination on nrt
+
+The sshfs mount at `/home/shiyil/chengyuew/shiyi/LMFlow` doesn't seem to have the target directory, so I should verify the source exists on draco first. The directory listing timed out, likely because sshfs is slow, so I'll search the shell history more carefully for LHOME references.
+Good, now I can see you've been using `chengyuew@oci-nrt-cs-001-login-01`. Let me find the exact source path on draco and figure out `$LHOME`.
+[Tool call] Grep
+  pattern: LHOME
+  path: /home/shiyil/.zsh_history
+  head_limit: 20
+[Tool call] Grep
+  pattern: finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal
+  path: /home/shiyil/.zsh_history
+  head_limit: 10
+[Tool call] Grep
+  pattern: LMFlow-shiyi|LMFlow.shiyi
+  path: /home/shiyil/.zsh_history
+  head_limit: 20
+
+[Tool result] Grep
+
+[Tool result] Grep
+
+[Tool result] Grep
+
+assistant:
+[Tool call] Grep
+  pattern: workspace/LMFlow
+  path: /home/shiyil/.zsh_history
+  head_limit: 20
+[Tool call] Grep
+  pattern: finetune_qwen
+  path: /home/shiyil/.zsh_history
+  head_limit: 10
+
+[Tool result] Grep
+
+[Tool result] Grep
+
+assistant:
+[Thinking] Now I have the information I need. Let me also check where chengyuew's workspace on nrt is. On draco, the LMFlow path is `/lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/LMFlow`. The user mentioned `$LHOME/workspace/LMFlow-shiyi` on nrt. I need to figure out what `$LHOME` is on nrt for chengyuew.
+
+Let me check if there's any reference to LHOME or chengyuew's home on nrt.
+[Tool call] Grep
+  pattern: chengyuew.*nrt.*lustre|chengyuew.*home
+  path: /home/shiyil/.zsh_history
+  head_limit: 20
+
+[Tool result] Grep
+
+assistant:
+[Thinking] I still don't have info about `$LHOME` or `LMFlow-shiyi` on nrt. Let me check if there's a `LMFlow-shiyi` directory anywhere on the local sshfs mount, or any references to it. Let me also try to ssh to nrt as chengyuew to check $LHOME.
+
+Actually, I should ask the user for some clarifications:
+1. What is `$LHOME` on nrt for chengyuew? 
+2. Is `LMFlow-shiyi` an existing directory?
+3. The exact source path on draco.
+
+
+I'm noticing the user may have typed "chengyuw" instead of "chengyuew" and "nrtXXX" is vague, so I should verify the exact username and nrt host. Since the sshfs mount timed out earlier, checking the source directory on draco directly might be slow, but I should look more carefully at what the user's mount point reveals about the source path. I'm trying to determine the correct source and destination paths for transferring the LMFlow model between systems. The source on draco appears to be the finetune output directory, but I'm uncertain whether $LHOME on nrt resolves to the fsw or fs11 portfolio path for chengyuew's workspace.
+
+I should attempt an SSH connection to the nrt login node to check what $LHOME actually resolves to, which will clarify the destination path and confirm whether the source directory exists.
+Let me check what `$LHOME` resolves to on nrt for chengyuew, and verify the source on draco.
+[Tool call] Shell
+  command: ssh chengyuew@oci-nrt-cs-001-login-01 'echo LHOME=$LHOME; ls -d $LHOME/workspace/LMFlow-shiyi 2>/dev/null || echo "LMFlow-shiyi not found"; ls -d $LHOME/workspace/LMFlow-shiyi/output_models 2>/dev/null || echo "output_models not found"'
+  description: Check LHOME and LMFlow-shiyi on nrt
+  timeout: 30000
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'ls -d /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal 2>/dev/null || echo "not found on fs11"; ls -d /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal 2>/dev/null || echo "not found on fsw"'
+  description: Check source path on draco
+  timeout: 30000
+
+[Tool result] Shell
+
+[Tool result] Shell
+
+assistant:
+[Thinking] Good, so:
+- On nrt: `$LHOME = /lustre/fsw/portfolios/nvr/users/chengyuew`, and `$LHOME/workspace/LMFlow-shiyi/output_models` exists.
+- On draco: the source directory was not found at either path I tried. Let me search more broadly.
+Good, found `$LHOME` on nrt. But the source directory wasn't found at the paths I tried on draco. Let me search more broadly.
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'find /lustre/fs11/portfolios/nvr -maxdepth 8 -type d -name "finetune_qwen2.5*" 2>/dev/null; find /lustre/fsw/portfolios/nvr -maxdepth 8 -type d -name "finetune_qwen2.5*" 2>/dev/null'
+  description: Search for source dir on draco
+  timeout: 60000
+
+[Tool result] Shell
+
+assistant:
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'ls /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/LMFlow/output_models/ 2>/dev/null | grep finetune'
+  description: List output_models on draco for finetune
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'ls /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/LMFlow/output_models/ 2>/dev/null'
+  description: List all output_models on draco
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'ls -d /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/LMFlow 2>&1; ls /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/ 2>&1'
+  description: Check LMFlow dir on draco
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'ls /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/ 2>&1'
+  description: Check shiyi workspace on draco
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+[Thinking] Found it! The source is on draco at `/lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow` or maybe `LMFlow-shiyi`. Let me check which one has the `output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal` directory.
+Found it - there's a `shiyi` subdirectory on draco. Let me check for the target model directory.
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'ls /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow/output_models/ 2>&1 | grep finetune; echo "---"; ls /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow-shiyi/output_models/ 2>&1 | grep finetune'
+  description: Search finetune dirs in shiyi workspace
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+Found it. Let me check the size of the source directory.
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'du -sh /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal 2>&1; echo "---"; ls /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal/ 2>&1'
+  description: Check source dir size and contents
+  timeout: 60000
+[Tool call] Shell
+  command: ssh chengyuew@oci-nrt-cs-001-login-01 'ls /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow-shiyi/output_models/ 2>&1'
+  description: Check existing output_models on nrt destination
+  timeout: 30000
+
+[Tool result] Shell
+
+[Tool result] Shell
+
+assistant:
+[Thinking] Now I have all the information. Let me summarize the plan:
+
+**Source (draco):**
+- Machine: `chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com`
+- Path: `/lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal`
+- Size: 1.2T (20 checkpoint directories + eval_vlmeval)
+
+
+- **Destination (nrt):**
+- Machine: `chengyuew@oci-nrt-cs-001-login-01`
+- Path: `/lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow-shiyi/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal`
+
+This is a cross-cluster transfer between draco and nrt, and since they likely can't reach each other directly, I'll probably need to relay through a local machine, though the user may have done this before.
+
+Given the 1.2TB size and the user's history with `scp -3` for relay transfers, I'm considering whether rsync can handle a similar approach—but since rsync lacks a native relay option like `scp -3`, I'd need to either set up an ssh tunnel or do a two-stage transfer through the local machine.
+All info gathered. Here's the plan:
+
+---
+
+## Transfer Plan: draco -> nrt
+
+### Source (draco)
+- **Host:** `chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com`
+- **Path:** `/lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal`
+- **Size:** **1.2 TB** (20 checkpoints: checkpoint-100 ~ checkpoint-2000 + eval_vlmeval)
+
+### Destination (nrt)
+- **Host:** `chengyuew@oci-nrt-cs-001-login-01`
+- **Path:** `/lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow-shiyi/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal`
+
+### Challenge
+draco and nrt can't directly reach each other (based on your history using `scp -3`). So this needs to relay through local. Two options:
+
+| Option | Method | Pros | Cons |
+|---|---|---|---|
+| A | `scp -3 -r` relay | No local disk needed | No resume on failure, slow for 1.2TB |
+| B | rsync two-hop (draco->local->nrt) | Resumable, compressible | Needs 1.2TB free locally in `~/rsync_tmp/` |
+
+### Recommended: Option B (rsync two-hop)
+
+**Step 1 — Check local disk space**
+
+```bash
+df -h ~/rsync_tmp/
+```
+
+**Step 2 — draco -> local**
+
+```bash
+rsync -avzP chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com:/lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal ~/rsync_tmp/
+```
+
+**Step 3 — local -> nrt**
+
+```bash
+rsync -avzP ~/rsync_tmp/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal chengyuew@oci-nrt-cs-001-login-01:/lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow-shiyi/output_models/
+```
+
+**Step 4 — Verify on nrt**
+
+```bash
+ssh chengyuew@oci-nrt-cs-001-login-01 'du -sh /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow-shiyi/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal'
+```
+
+**Step 5 — Cleanup local staging**
+
+```bash
+rm -rf ~/rsync_tmp/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal
+```
+
+---
+
+**Warning:** 1.2TB transfer will take a significant amount of time. Each leg could take hours depending on bandwidth. The rsync `-P` flag ensures you can resume if it fails mid-way.
+
+Want me to proceed? If so, should I check local disk space first, or do you prefer Option A (`scp -3`)?
+
+user:
+<user_query>
+能不能给我一个命令，让我在nrt上的LMFlow-shiyi里面直接从draco rsync过来
+</user_query>
+
+assistant:
+[Thinking] The user wants to run the rsync command directly on the nrt machine, pulling from draco. This would work if nrt can reach draco directly. Let me check if that's possible by testing connectivity from nrt to draco.
+Let me先测试一下从 nrt 能不能直接 ssh 到 draco。
+[Tool call] Shell
+  command: ssh chengyuew@oci-nrt-cs-001-login-01 'ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com echo ok 2>&1'
+  description: Test nrt->draco connectivity
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+[Thinking] SSH from nrt to draco fails with permission denied - no SSH key set up. The user would need to set up SSH keys on nrt to connect to draco, or use a different approach.
+
+Let me check if draco can reach nrt instead.
+nrt -> draco 直连不行，key 没配。反过来试试 draco -> nrt。
+[Tool call] Shell
+  command: ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no chengyuew@oci-nrt-cs-001-login-01 echo ok 2>&1'
+  description: Test draco->nrt connectivity
+  timeout: 30000
+
+[Tool result] Shell
+
+assistant:
+draco -> nrt 可以通。那你可以直接在 draco 上 push 到 nrt，命令如下：
+
+```bash
+ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com
+
+# 然后在 draco 上执行：
+rsync -avzP /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal chengyuew@oci-nrt-cs-001-login-01:/lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow-shiyi/output_models/
+```
+
+方向是 draco push -> nrt，因为 nrt pull draco 没有 key。1.2TB 预计会跑很久，`-P` 保证断了可以重跑续传。
+
+user:
+<user_query>
+那些rng states都不需要 optimizer也不需要 fsdp也不需要 再给一个命令
+</user_query>
+
+assistant:
+```bash
+rsync -avzP --exclude='rng_state_*' --exclude='optimizer*' --exclude='fsdp*' /lustre/fs11/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/shiyi/LMFlow/output_models/finetune_qwen2.5-VL-3B-bd-size-32-2k-no-dynamic-block-causal chengyuew@oci-nrt-cs-001-login-01:/lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow-shiyi/output_models/
+```
+
+在 draco 上跑。排除了 `rng_state_*`、`optimizer*`、`fsdp*`，剩下的主要就是模型权重和配置文件，体积会小很多。

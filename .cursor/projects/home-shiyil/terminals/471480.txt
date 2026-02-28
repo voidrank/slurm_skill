@@ -1,0 +1,24 @@
+---
+pid: 210518
+cwd: "/home/shiyil"
+command: "sleep 600 && ssh shiyil@oci-nrt-cs-001-login-01 'cat ~/rsync_retry.log; echo \"---\"; tail -3 ~/rsync_retry_detail.log; echo \"---\"; ps -p 1163531 -o pid= 2>/dev/null && echo RUNNING || echo DONE'"
+started_at: 2026-02-26T04:26:29.707Z
+running_for_seconds: 600   
+---
+Wed Feb 25 08:20:59 PM PST 2026 Starting transfers (sequential)...
+Wed Feb 25 08:20:59 PM PST 2026 === sherlock ===
+Wed Feb 25 08:21:26 PM PST 2026 sherlock exit=0
+Wed Feb 25 08:21:26 PM PST 2026 === idefics2 ===
+---
+              0   0%    0.00kB/s    0:00:00          221,657 100%  419.50kB/s    0:00:00 (xfr#34947, ir-chk=69006/121264)
+images/cocoqa/32730_0.png
+              0   0%    0.00kB/s    0:00:00          534,990 100%  908.61kB/s    0:00:00 (xfr#34948, ir-chk=69005/121264)
+---
+1163531
+RUNNING
+
+---
+exit_code: 0
+elapsed_ms: 603885
+ended_at: 2026-02-26T04:36:33.592Z
+---

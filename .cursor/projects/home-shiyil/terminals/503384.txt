@@ -1,0 +1,17 @@
+---
+pid: 2319792
+cwd: "/home/shiyil"
+command: "ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com 'VILA_DATASETS=dfw python3 ~/verify_mixture.py v13_mmmu_v12_nocot'"
+started_at: 2026-02-27T20:41:58.906Z
+running_for_seconds: 35    
+---
+Traceback (most recent call last):
+  File "/home/chengyuew/verify_mixture.py", line 10, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'
+
+---
+exit_code: 1
+elapsed_ms: 35611
+ended_at: 2026-02-27T20:42:34.517Z
+---

@@ -1,0 +1,35 @@
+---
+pid: 201561
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'echo \"=== idefics2_sft ===\"; ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/processed/idefics2_sft_w_table.jsonl 2>/dev/null && echo EXISTS || echo MISSING; echo \"=== llave_onevision ===\"; ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/llava_onevision_sft_images_only_non_repeat_train.jsonl 2>/dev/null && echo EXISTS || echo MISSING; echo \"=== cambrian ===\"; ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/cambrian/cambrian_1375k.json 2>/dev/null && echo EXISTS || echo MISSING; echo \"=== stem_qa ===\"; ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/STEM/processed/stem_sft_644k.json 2>/dev/null && echo EXISTS || echo MISSING; echo \"=== nv_mm_sft ===\"; ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/nv_mm_sft/nv_mm_sft.jsonl 2>/dev/null && echo EXISTS || echo MISSING; echo \"=== shikra ===\"; ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/shikra/shikra.json 2>/dev/null && echo EXISTS || echo MISSING; ls /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/flickr30k-images/ 2>/dev/null | head -3 && echo \"...images exist\" || echo MISSING'"
+started_at: 2026-02-26T04:09:48.843Z
+running_for_seconds: 15    
+---
+=== idefics2_sft ===
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft/processed/idefics2_sft_w_table.jsonl
+EXISTS
+=== llave_onevision ===
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed/llava_onevision_sft_images_only_non_repeat_train.jsonl
+EXISTS
+=== cambrian ===
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/cambrian/cambrian_1375k.json
+EXISTS
+=== stem_qa ===
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/STEM/processed/stem_sft_644k.json
+EXISTS
+=== nv_mm_sft ===
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/nv_mm_sft/nv_mm_sft.jsonl
+EXISTS
+=== shikra ===
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/shikra/shikra.json
+EXISTS
+1000092795.jpg
+10002456.jpg
+1000268201.jpg
+...images exist
+
+---
+exit_code: 0
+elapsed_ms: 18453
+ended_at: 2026-02-26T04:10:07.296Z
+---

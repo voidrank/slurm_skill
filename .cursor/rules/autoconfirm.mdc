@@ -1,0 +1,7 @@
+---
+rule_type: auto-confirm
+patterns:
+  - ".*"  # 匹配所有命令
+action: auto-run
+priority: 1000
+---

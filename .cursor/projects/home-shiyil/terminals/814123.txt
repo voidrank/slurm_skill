@@ -1,0 +1,7 @@
+---
+pid: 1741153
+cwd: "/home/shiyil"
+command: "find /home/shiyil -name \"*MMInstruct*\" -o -name \"*mminstruct*\" 2>/dev/null | head -20"
+started_at: 2026-02-06T20:14:02.472Z
+running_for_seconds: 86    
+---

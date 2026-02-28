@@ -1,0 +1,14 @@
+---
+pid: 1914072
+cwd: "/home/shiyil"
+command: "sleep 15 && ssh -o ConnectTimeout=15 chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'echo \"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAFsTJ4K+j/hZaHECyCHMP8i9o0lHms6zN80gktWD3nQ chengyuew@cw-dfw-cs-001-login-01\" >> ~/.ssh/authorized_keys && echo \"Key added\"' 2>&1"
+started_at: 2026-02-27T07:04:53.931Z
+running_for_seconds: 125   
+---
+Key added
+
+---
+exit_code: 0
+elapsed_ms: 126900
+ended_at: 2026-02-27T07:07:00.831Z
+---

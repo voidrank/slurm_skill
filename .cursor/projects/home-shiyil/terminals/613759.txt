@@ -1,0 +1,47 @@
+---
+pid: 1905642
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'du -sh \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/cambrian \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/Cambrian \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/STEM \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/nv_mm_sft \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/shikra \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/flickr30k-images \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LRV-Instruction \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/textocr-gpt4v \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/TextOCR \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/MMC-Instruction \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/UniMM-Chat \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/SVIT \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/svit \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/MMBench \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/CV-Bench \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/DocReason25K \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/mtwi_train \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/kvqa \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/art_shangy \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/MIMIC_VQA \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/slake \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/medvqa \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/pathvqa \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/estvqa \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/poie \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/sroie \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/ureader_kg \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/unichart-qa-data \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/WordArt \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/yuxian_data \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/grandstaff \\\n  /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/chembl \\\n  2>/dev/null' 2>&1"
+started_at: 2026-02-27T06:49:05.143Z
+running_for_seconds: 215   
+---
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft
+5.1G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/cambrian
+0	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/Cambrian
+0	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/STEM
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/nv_mm_sft
+0	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/shikra
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/flickr30k-images
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LRV-Instruction
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/textocr-gpt4v
+34G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/TextOCR
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/MMC-Instruction
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/UniMM-Chat
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/SVIT
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/svit
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/MMBench
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/CV-Bench
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/DocReason25K
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/mtwi_train
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/kvqa
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/art_shangy
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/MIMIC_VQA
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/slake
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/medvqa
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/pathvqa
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/estvqa
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/poie
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/sroie
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/ureader_kg
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/unichart-qa-data
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/WordArt
+4.0K	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/yuxian_data
+1.2G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/grandstaff
+3.3G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/chembl
+
+---
+exit_code: 0
+elapsed_ms: 215769
+ended_at: 2026-02-27T06:52:40.912Z
+---

@@ -1,0 +1,29 @@
+---
+pid: 2544018
+cwd: "/home/shiyil"
+command: "sleep 30 && ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com 'grep -A3 \"llava_instruct:\" /lustre/fsw/portfolios/nvr/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/draco-oci-iad.yaml | head -4'"
+started_at: 2026-02-28T04:16:16.780Z
+running_for_seconds: 75    
+---
+/home/chengyuew/.bashrc: fork: retry: Resource temporarily unavailable
+/home/chengyuew/.bashrc: fork: retry: Resource temporarily unavailable
+/home/chengyuew/.bashrc: fork: retry: Resource temporarily unavailable
+/home/chengyuew/.bashrc: fork: retry: Resource temporarily unavailable
+/home/chengyuew/.bashrc: fork: Resource temporarily unavailable
+/lustre/fsw/portfolios/nvr/users/chengyuew/anaconda3/etc/profile.d/conda.sh: fork: retry: Resource temporarily unavailable
+/lustre/fsw/portfolios/nvr/users/chengyuew/anaconda3/etc/profile.d/conda.sh: fork: retry: Resource temporarily unavailable
+/lustre/fsw/portfolios/nvr/users/chengyuew/anaconda3/etc/profile.d/conda.sh: fork: retry: Resource temporarily unavailable
+/lustre/fsw/portfolios/nvr/users/chengyuew/anaconda3/etc/profile.d/conda.sh: fork: retry: Resource temporarily unavailable
+/lustre/fsw/portfolios/nvr/users/chengyuew/anaconda3/etc/profile.d/conda.sh: fork: Resource temporarily unavailable
+bash: fork: retry: Resource temporarily unavailable
+bash: fork: retry: Resource temporarily unavailable
+llava_instruct:
+    _target_: llava.data.LLaVADataset
+    data_path: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/internvl_chat/playground/llava_instruct_150k_zh.jsonl
+    media_dir: /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/internvl_chat/playground/data/coco
+
+---
+exit_code: 0
+elapsed_ms: 79423
+ended_at: 2026-02-28T04:17:36.203Z
+---

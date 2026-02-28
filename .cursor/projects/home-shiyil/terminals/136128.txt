@@ -1,0 +1,15 @@
+---
+pid: 2618554
+cwd: "/tmp"
+command: "ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no shiyil@10.49.196.172 echo nrt-cpu-from-local 2>&1"
+started_at: 2026-02-28T06:41:42.468Z
+running_for_seconds: 30    
+---
+Warning: Permanently added '10.49.196.172' (ECDSA) to the list of known hosts.
+nrt-cpu-from-local
+
+---
+exit_code: 0
+elapsed_ms: 33727
+ended_at: 2026-02-28T06:42:16.195Z
+---

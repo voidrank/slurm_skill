@@ -1,0 +1,22 @@
+---
+pid: 2619142
+cwd: "/tmp"
+command: "ssh shiyil@oci-nrt-cs-001-login-01 'ssh cpu-0002 \"hostname; whoami; which ssh; ls ~/.ssh/ 2>/dev/null\"'"
+started_at: 2026-02-28T06:42:45.659Z
+running_for_seconds: 15    
+---
+cpu-0002
+shiyil
+/usr/bin/ssh
+authorized_keys
+id_ecdsa
+id_ecdsa.pub
+id_ed25519
+known_hosts
+known_hosts.old
+
+---
+exit_code: 0
+elapsed_ms: 19933
+ended_at: 2026-02-28T06:43:05.592Z
+---

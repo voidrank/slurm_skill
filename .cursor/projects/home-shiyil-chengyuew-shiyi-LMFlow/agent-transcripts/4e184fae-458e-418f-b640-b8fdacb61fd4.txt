@@ -1,0 +1,43 @@
+user:
+<user_query>
+/eval-checkpoin 目前会eval哪些
+</user_query>
+
+assistant:
+[Thinking] The user is asking about what benchmarks/tasks the `/eval-checkpoint` command currently evaluates. I should read the skill file to understand what it does.
+[Tool call] Read
+  path: /home/shiyil/chengyuew/shiyi/LMFlow/.cursor/commands/eval-checkpoint.md
+
+[Tool result] Read
+
+assistant:
+[Thinking] The user wants to know what benchmarks the `/eval-checkpoint` command evaluates. Based on the skill file, I can see the list clearly in the "Default Benchmarks (12 total)" section.
+根据 `/eval-checkpoint` 规范，当前会评测 **12 个 benchmarks**：
+
+## 标准 Benchmarks (11 个，一起提交)
+
+| Benchmark | 任务类型 |
+|-----------|----------|
+| AI2D_TEST | 科学图表理解 |
+| ChartQA_TEST | 图表问答 |
+| DocVQA_VAL | 文档理解 |
+| GQA_TestDev_Balanced | 视觉问答 |
+| MMBench_DEV_EN_V11 | 多模态综合 |
+| MMMU_DEV_VAL | 多学科理解 |
+| MathVista_MINI | 数学推理 |
+| POPE | 物体存在性 |
+| RealWorldQA | 真实场景 QA |
+| SEEDBench2_Plus | 视觉理解 |
+| TextVQA_VAL | OCR 文本理解 |
+
+## 额外 Benchmark (1 个，单独提交)
+
+| Benchmark | 任务类型 |
+|-----------|----------|
+| MMMU_Pro_V_COT | Chain-of-Thought 推理（耗时较长，单独提交） |
+
+---
+
+**提交命令逻辑**：
+1. 第一批：11 个标准 benchmark 一起提交
+2. 第二批：`MMMU_Pro_V_COT` 单独提交（因为耗时较长）

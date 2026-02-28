@@ -1,0 +1,19 @@
+---
+pid: 228212
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'find /lustre/fsw/portfolios/nvr/users/chengyuew/ -maxdepth 5 -iname \"*Nemotron*Diffusion*\" -type d 2>/dev/null; find /lustre/fs11/portfolios/nvr/users/chengyuew/ -maxdepth 5 -iname \"*Nemotron*Diffusion*\" -type d 2>/dev/null'"
+started_at: 2026-02-26T05:01:54.967Z
+running_for_seconds: 30    
+---
+/lustre/fsw/portfolios/nvr/users/chengyuew/workspace/shiyi/LMFlow/Nemotron-Diffusion-Exp-Ministral-8B
+/lustre/fsw/portfolios/nvr/users/chengyuew/workspace/pretrained_models/Nemotron-Diffusion-Research-4B-v0
+/lustre/fsw/portfolios/nvr/users/chengyuew/.cache/huggingface/modules/transformers_modules/Nemotron_hyphen_Diffusion_hyphen_Exp_hyphen_Ministral_hyphen_8B
+/lustre/fs11/portfolios/nvr/users/chengyuew/workspace/shiyi/LMFlow/Nemotron-Diffusion-Exp-Ministral-8B
+/lustre/fs11/portfolios/nvr/users/chengyuew/workspace/pretrained_models/Nemotron-Diffusion-Research-4B-v0
+/lustre/fs11/portfolios/nvr/users/chengyuew/.cache/huggingface/modules/transformers_modules/Nemotron_hyphen_Diffusion_hyphen_Exp_hyphen_Ministral_hyphen_8B
+
+---
+exit_code: 0
+elapsed_ms: 34102
+ended_at: 2026-02-26T05:02:29.069Z
+---

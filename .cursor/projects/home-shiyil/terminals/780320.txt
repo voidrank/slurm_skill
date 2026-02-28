@@ -1,0 +1,17 @@
+---
+pid: 1983164
+cwd: "/home/shiyil"
+command: "sleep 30 && ssh -o StrictHostKeyChecking=no chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com 'echo \"=== tar processes ===\"; ps aux | grep \"tar cf\" | grep -v grep | wc -l; echo \"=== ssh tunnels ===\"; ps aux | grep \"ssh.*tar\" | grep -v grep | wc -l' 2>&1"
+started_at: 2026-02-27T09:23:19.609Z
+running_for_seconds: 90    
+---
+=== tar processes ===
+57
+=== ssh tunnels ===
+46
+
+---
+exit_code: 0
+elapsed_ms: 94573
+ended_at: 2026-02-27T09:24:54.182Z
+---

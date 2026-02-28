@@ -1,0 +1,27 @@
+---
+pid: 2572011
+cwd: "/home/shiyil"
+command: "ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com '\necho \"=== find VG data ===\"\nfind /lustre/fsw/portfolios/nvr/users/chengyuew/data -maxdepth 5 -name \"VG_100K\" -type d 2>/dev/null | head -5\nfind /lustre/fsw/portfolios/nvr/users/chengyuew/data -maxdepth 5 -name \"vg\" -type d 2>/dev/null | head -5\necho \"\"\necho \"=== cambrian has vg? ===\"\nls /lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/Cambrian/data/vg/ 2>/dev/null | head -5\necho \"count:\"\nls /lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/Cambrian/data/vg/ 2>/dev/null | wc -l\n'"
+started_at: 2026-02-28T05:12:57.236Z
+running_for_seconds: 40    
+---
+=== find VG data ===
+/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/ShareGPT4V/data/vg/VG_100K
+/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/Cambrian/data/vg/VG_100K
+/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/Cambrian/data/tallyqa/VG_100K
+/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/ShareGPT4V/data/vg
+/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/Cambrian/data/vg
+/lustre/fsw/portfolios/nvr/users/chengyuew/data/Cambrian/data/vg
+
+=== cambrian has vg? ===
+train2014
+VG_100K
+VG_100K_2
+count:
+3
+
+---
+exit_code: 0
+elapsed_ms: 43456
+ended_at: 2026-02-28T05:13:40.692Z
+---

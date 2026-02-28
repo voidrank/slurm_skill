@@ -1,0 +1,14 @@
+---
+pid: 2316200
+cwd: "/home/shiyil"
+command: "ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com 'find /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew -name \"dfw.yaml\" -path \"*/registry/datasets/*\" 2>/dev/null'"
+started_at: 2026-02-27T20:35:48.197Z
+running_for_seconds: 110   
+---
+/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/users/chengyuew/workspace/LMFlow/third_party/vila/llava/data/registry/datasets/dfw.yaml
+
+---
+exit_code: 0
+elapsed_ms: 113860
+ended_at: 2026-02-27T20:37:42.057Z
+---

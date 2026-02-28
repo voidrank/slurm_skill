@@ -1,0 +1,19 @@
+---
+pid: 1821490
+cwd: "/home/shiyil"
+command: "ssh shiyil@oci-nrt-cs-001-login-01 'du -sh /lustre/fs1/portfolios/nvr/projects/nvr_lpr_agentic/users/shiyil/data/MultimodalCodingDataset/ && ls /lustre/fs1/portfolios/nvr/projects/nvr_lpr_agentic/users/shiyil/data/MultimodalCodingDataset/'"
+started_at: 2026-02-11T20:26:05.832Z
+running_for_seconds: 441   
+---
+43G	/lustre/fs1/portfolios/nvr/projects/nvr_lpr_agentic/users/shiyil/data/MultimodalCodingDataset/
+assets
+mcd_598k.json
+mcd_images
+mcd_images.zip
+README.md
+
+---
+exit_code: 0
+elapsed_ms: 442331
+ended_at: 2026-02-11T20:33:28.163Z
+---

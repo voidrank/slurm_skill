@@ -1,0 +1,29 @@
+---
+pid: 2273036
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com '\necho \"=== T1 ===\"\nfor pid in $(ps aux | grep \"tar cf.*vila-sft.*dereference\" | grep -v grep | grep -v bash | awk \"{print \\$2}\"); do\n  name=$(ps -o args= -p $pid 2>/dev/null | sed \"s/.*dereference //\" | head -1)\n  rb=$(cat /proc/$pid/io 2>/dev/null | grep \"^read_bytes\" | awk \"{print \\$2}\")\n  echo \"$name $rb\"\ndone\nsleep 10\necho \"=== T2 ===\"\nfor pid in $(ps aux | grep \"tar cf.*vila-sft.*dereference\" | grep -v grep | grep -v bash | awk \"{print \\$2}\"); do\n  name=$(ps -o args= -p $pid 2>/dev/null | sed \"s/.*dereference //\" | head -1)\n  rb=$(cat /proc/$pid/io 2>/dev/null | grep \"^read_bytes\" | awk \"{print \\$2}\")\n  echo \"$name $rb\"\ndone\n' 2>&1"
+started_at: 2026-02-27T19:09:46.603Z
+running_for_seconds: 45    
+---
+=== T1 ===
+MIMIC_VQA 328908324864
+pixmo 232915419136
+MIMIC_VQA 210693480448
+LLaVA-OneVision-Data-processed 216827785216
+pixmo 227295821824
+idefics2-sft 245448310784
+Cambrian 218839113728
+=== T2 ===
+MIMIC_VQA 329082597376
+pixmo 233090084864
+MIMIC_VQA 210759106560
+LLaVA-OneVision-Data-processed 217045999616
+pixmo 227386802176
+idefics2-sft 245617168384
+Cambrian 219021549568
+
+---
+exit_code: 0
+elapsed_ms: 48933
+ended_at: 2026-02-27T19:10:35.536Z
+---

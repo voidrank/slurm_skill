@@ -1,0 +1,30 @@
+---
+pid: 1973916
+cwd: "/home/shiyil"
+command: "ssh chengyuew@cw-dfw-cs-001-login-01.cw-dfw-cs-001.hpc.nvidia.com 'for d in art_shangy Cambrian chembl coco idefics2-sft kvqa LLaVA-OneVision-Data-processed MIMIC_VQA MMC-Instruction nv_mm_sft pixmo STEM TextOCR unichart-qa-data ureader_kg wit_1_8m yuxian_data; do du -sh /lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/$d 2>/dev/null; done' 2>&1"
+started_at: 2026-02-27T09:05:11.316Z
+running_for_seconds: 155   
+---
+15G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/art_shangy
+119G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/Cambrian
+3.2G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/chembl
+7.3G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/coco
+8.5G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/idefics2-sft
+16G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/kvqa
+6.8G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/LLaVA-OneVision-Data-processed
+11G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/MIMIC_VQA
+1007M	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/MMC-Instruction
+8.4G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/nv_mm_sft
+7.7G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/pixmo
+13G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/STEM
+17G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/TextOCR
+12G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/unichart-qa-data
+9.3G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/ureader_kg
+12G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/wit_1_8m
+12G	/lustre/fsw/portfolios/nvr/users/chengyuew/data/vila-sft/yuxian_data
+
+---
+exit_code: 0
+elapsed_ms: 156597
+ended_at: 2026-02-27T09:07:47.913Z
+---

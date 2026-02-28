@@ -1,0 +1,38 @@
+---
+pid: 2190409
+cwd: "/home/shiyil"
+command: "ssh shiyil@oci-nrt-cs-001-login-01 '\necho \"=== shikra ===\"\nls -la /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data/shikra/\nfind /lustre/fsw/portfolios/nvr/users/shiyil/data -name \"shikra.json\" 2>/dev/null\n\necho \"\"\necho \"=== flickr30k-images ===\"\nls -la /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data/flickr30k-images/\n\necho \"\"\necho \"=== MIMIC_VQA/images_small ===\"\nls -la /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data/MIMIC_VQA/images_small/ | head -5\nfind /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data/MIMIC_VQA/images_small -type f 2>/dev/null | wc -l\n\necho \"\"\necho \"=== LLaVA-OneVision ===\"\nls -la /lustre/fsw/portfolios/nvr/users/shiyil/data/playground/data/LLaVA-OneVision-Data-processed/\n' 2>&1"
+started_at: 2026-02-27T16:24:10.428Z
+running_for_seconds: 50    
+---
+=== shikra ===
+total 8
+drwxrwsr-x+  2 shiyil dip 4096 Feb 25 20:14 .
+drwxrwsr-x+ 63 shiyil dip 4096 Feb 27 08:12 ..
+
+=== flickr30k-images ===
+total 8
+drwxrwsr-x+  2 shiyil dip 4096 Feb 25 20:14 .
+drwxrwsr-x+ 63 shiyil dip 4096 Feb 27 08:12 ..
+
+=== MIMIC_VQA/images_small ===
+total 8
+drwx------+ 2 shiyil dip 4096 Feb 27 01:03 .
+drwxr-xr-x+ 8 shiyil dip 4096 Feb 27 01:23 ..
+0
+
+=== LLaVA-OneVision ===
+total 5339880
+drwxrwxr-x+  2 shiyil dip       4096 Dec 25 09:52 .
+drwxrwsr-x+ 63 shiyil dip       4096 Feb 27 08:12 ..
+lrwxrwxrwx   1 shiyil dip         97 Feb  4  2025 images -> /lustre/fsw/portfolios/nvr/users/haotiant/dataset/vila_data/LLaVA-OneVision-Data-processed/images
+-rw-rw-r--+  1 shiyil dip  624405429 Dec 25 09:52 llava_onevision_sft_images_only_adlr_train.jsonl
+-rw-rw-r--+  1 shiyil dip  662969249 Dec 25 09:52 llava_onevision_sft_images_only_non_repeat_train.jsonl
+-rw-rw-r--+  1 shiyil dip 4180596028 Dec 25 09:52 llava_onevision_sft_non_repeat_train.jsonl
+lrwxrwxrwx   1 shiyil dip         99 Feb  4  2025 metadata -> /lustre/fsw/portfolios/nvr/users/haotiant/dataset/vila_data/LLaVA-OneVision-Data-processed/metadata
+
+---
+exit_code: 0
+elapsed_ms: 53154
+ended_at: 2026-02-27T16:25:03.582Z
+---

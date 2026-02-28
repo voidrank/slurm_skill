@@ -1,0 +1,14 @@
+---
+pid: 2620355
+cwd: "/tmp"
+command: "scp /tmp/rsync_nrt_from_draco.sh shiyil@10.49.196.172:~/rsync_from_draco.sh && ssh shiyil@10.49.196.172 'chmod +x ~/rsync_from_draco.sh && nohup ~/rsync_from_draco.sh > /dev/null 2>&1 & echo \"PID: $!\"'"
+started_at: 2026-02-28T06:44:50.506Z
+running_for_seconds: 675   
+---
+PID: 1603592
+
+---
+exit_code: 0
+elapsed_ms: 677533
+ended_at: 2026-02-28T06:56:08.039Z
+---

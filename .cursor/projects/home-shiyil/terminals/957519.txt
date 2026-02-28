@@ -1,0 +1,9 @@
+---
+pid: 2269426
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com '\necho \"=== 源数据大小（draco, 用 -L 跟 symlink）===\"\nfor d in MIMIC_VQA LLaVA-OneVision-Data-processed pixmo idefics2-sft Cambrian; do\n  sz=$(du -sbL /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/$d 2>/dev/null | awk \"{print \\$1}\")\n  echo \"$d $sz\"\ndone\n' 2>&1"
+started_at: 2026-02-27T19:02:23.958Z
+running_for_seconds: 1790  
+---
+=== 源数据大小（draco, 用 -L 跟 symlink）===
+MIMIC_VQA 627982327568

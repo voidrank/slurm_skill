@@ -1,0 +1,17 @@
+---
+pid: 1974444
+cwd: "/home/shiyil"
+command: "ssh -o StrictHostKeyChecking=no chengyuew@draco-oci-login-03.draco-oci-iad.nvidia.com 'for d in art_shangy Cambrian chembl coco idefics2-sft kvqa LLaVA-OneVision-Data-processed MIMIC_VQA MMC-Instruction nv_mm_sft pixmo STEM TextOCR unichart-qa-data ureader_kg wit_1_8m yuxian_data; do du -shL /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/$d 2>/dev/null; done; du -shL /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/TextOCR 2>/dev/null' 2>&1"
+started_at: 2026-02-27T09:06:17.273Z
+running_for_seconds: 37559 
+---
+116G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/art_shangy
+1.1T	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/Cambrian
+3.3G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/chembl
+250G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/idefics2-sft
+49G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/kvqa
+513G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/LLaVA-OneVision-Data-processed
+587G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/MIMIC_VQA
+32G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/MMC-Instruction
+14G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/nv_mm_sft
+481G	/lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/vila-sft/pixmo

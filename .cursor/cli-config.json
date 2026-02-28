@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(*)",
+      "Write(*)",
+      "Mcp(*:*)",
+      "WebFetch(*)"
+    ],
+    "deny": []
+  },
+  "version": 1,
+  "editor": {
+    "vimMode": false
+  },
+  "model": {
+    "modelId": "claude-4.6-opus-high-thinking",
+    "displayModelId": "opus-4.6-thinking",
+    "displayName": "Claude 4.6 Opus (Thinking)",
+    "displayNameShort": "Opus 4.6 (Thinking)",
+    "aliases": [
+      "opus-4.6-thinking",
+      "claude-4.6-opus-thinking"
+    ],
+    "maxMode": false
+  },
+  "hasChangedDefaultModel": false,
+  "maxMode": false,
+  "privacyCache": {
+    "ghostMode": true,
+    "privacyMode": 1,
+    "updatedAt": 1772304009598
+  },
+  "authInfo": {
+    "email": "shiyil@nvidia.com",
+    "displayName": "Shiyi Lan",
+    "teamId": 3564094,
+    "teamName": "Nvidia-Trial",
+    "userId": 208142569,
+    "authId": "auth0|user_01JW2WFNWCN0WNEXDDJ788ET33"
+  },
+  "network": {
+    "useHttp1ForAgent": false
+  },
+  "approvalMode": "allowlist",
+  "sandbox": {
+    "mode": "disabled",
+    "networkAccess": "user_config_with_defaults"
+  },
+  "attribution": {
+    "attributeCommitsToAgent": true,
+    "attributePRsToAgent": true
+  }
+}

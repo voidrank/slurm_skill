@@ -1,0 +1,17 @@
+---
+pid: 1909166
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'echo \"=== file count ===\"; find /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MultimodalCodingDataset -type f | wc -l; echo \"=== checksum ===\"; find /lustre/fsw/portfolios/nvr/projects/nvr_elm_llm/dataset/MultimodalCodingDataset -type f -exec md5sum {} + | sed \"s|.*/||\" | sort | md5sum'"
+started_at: 2026-02-11T23:20:27.502Z
+running_for_seconds: 2259  
+---
+=== file count ===
+468738
+=== checksum ===
+40c59f6374a5545f061d0b0652f0a780  -
+
+---
+exit_code: 0
+elapsed_ms: 2260064
+ended_at: 2026-02-11T23:58:07.566Z
+---

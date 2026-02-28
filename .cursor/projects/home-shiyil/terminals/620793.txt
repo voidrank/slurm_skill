@@ -1,0 +1,14 @@
+---
+pid: 2618840
+cwd: "/tmp"
+command: "ssh shiyil@oci-nrt-cs-001-login-01 'ssh cpu-0002 \"ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no chengyuew@draco-oci-login-01.draco-oci-iad.nvidia.com echo draco-from-nrt-cpu 2>&1\"'"
+started_at: 2026-02-28T06:42:09.973Z
+running_for_seconds: 45    
+---
+draco-from-nrt-cpu
+
+---
+exit_code: 0
+elapsed_ms: 45547
+ended_at: 2026-02-28T06:42:55.520Z
+---

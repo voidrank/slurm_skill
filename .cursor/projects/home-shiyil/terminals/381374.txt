@@ -1,0 +1,14 @@
+---
+pid: 1909736
+cwd: "/home/shiyil"
+command: "ssh chengyuew@draco-oci-login-02.draco-oci-iad.nvidia.com 'echo \"testing connection\"' 2>&1"
+started_at: 2026-02-27T06:56:48.256Z
+running_for_seconds: 130   
+---
+testing connection
+
+---
+exit_code: 0
+elapsed_ms: 134672
+ended_at: 2026-02-27T06:59:02.928Z
+---
